@@ -1,0 +1,2 @@
+run: runs/20261012-032821-logo-llama-3.1-8b-ragtruth-mistral-7B-instruct
+artifact: artifacts\probes\llama-3.1-8b-w8\reader-ragtruth-logo\mistral-7B-instruct\0f73d475eac62239

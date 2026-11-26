@@ -1,0 +1,23 @@
+{
+  "n": 10000,
+  "outcomes": {
+    "correct": 7964,
+    "hallucinated": 493,
+    "abstained": 1391,
+    "borderline": 152
+  },
+  "by_split_answerable_outcome": {
+    "none": {
+      "True/correct": 7964,
+      "True/hallucinated": 493,
+      "True/abstained": 1391,
+      "True/borderline": 152
+    }
+  },
+  "labelled_prevalence": 0.05829490363012889,
+  "not_stopped": 5,
+  "thresholds": {
+    "f1_correct": 0.5,
+    "f1_wrong": 0.2
+  }
+}

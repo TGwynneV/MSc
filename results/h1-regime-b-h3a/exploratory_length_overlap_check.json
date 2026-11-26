@@ -1,0 +1,35 @@
+{
+  "note": "Exploratory, post hoc: how well answer length or answer-document word overlap alone separates the classes; best direction reported.",
+  "results": {
+    "halueval": {
+      "length_only_auroc": 0.9701148204592819,
+      "overlap_only_auroc": 0.9047056588226353,
+      "median_answer_chars_faithful": 12.0,
+      "median_answer_chars_hallucinated": 58.0
+    },
+    "DROP": {
+      "length_only_auroc": 0.52816,
+      "overlap_only_auroc": 0.508832,
+      "median_answer_chars_faithful": 10.0,
+      "median_answer_chars_hallucinated": 12.0
+    },
+    "covidQA": {
+      "length_only_auroc": 0.50003,
+      "overlap_only_auroc": 0.731164,
+      "median_answer_chars_faithful": 57.0,
+      "median_answer_chars_hallucinated": 56.0
+    },
+    "pubmedQA": {
+      "length_only_auroc": 0.511908,
+      "overlap_only_auroc": 0.53138,
+      "median_answer_chars_faithful": 243.5,
+      "median_answer_chars_hallucinated": 241.0
+    },
+    "FinanceBench": {
+      "length_only_auroc": 0.51895,
+      "overlap_only_auroc": 0.515114,
+      "median_answer_chars_faithful": 5.0,
+      "median_answer_chars_hallucinated": 5.0
+    }
+  }
+}

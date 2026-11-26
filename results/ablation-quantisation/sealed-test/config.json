@@ -1,0 +1,14 @@
+{
+  "command": "probe test",
+  "artifact": "artifacts\\probes\\llama-3.1-8b-bf16\\reader-ragtruth-first19-final-L19-C0.01\\a3b732d6f70f0293",
+  "artifact_id": "a3b732d6f70f0293938dd20a69076f46b75de3ac0c5417bb936c84fd55340491",
+  "dataset": "ragtruth",
+  "split": "test",
+  "subset": "QA",
+  "labels": "primary",
+  "allow_retest": false,
+  "note": "Quantisation ablation (configs/preregistration/ablation_quantisation_h1a.yaml): bf16 probe, single sealed evaluation",
+  "keep_layers": 19,
+  "features_precision": null,
+  "segment": "C:\\Users\\tomgw\\dev\\daimonion\\data\\features\\464246065754424e\\ragtruth-bf16-first19"
+}

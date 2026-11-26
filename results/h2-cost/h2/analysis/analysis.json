@@ -1,0 +1,130 @@
+{
+  "endogenous": {
+    "pair": "endogenous",
+    "lynx": {
+      "best_batch": 32,
+      "latency_p50_s": 12.362202820030507,
+      "latency_p95_s": 16.833202865978237
+    },
+    "endogenous": {
+      "best_batch": 32,
+      "added_latency_p50_s": 0.00037793999072164295,
+      "plain_latency_p50_s": 0.4712367899832316,
+      "latency_ratio": {
+        "estimate": 3.057222051957163e-05,
+        "low": -2.0959369534602195e-05,
+        "high": 7.796836630905207e-05,
+        "upper_one_sided": 7.796836630905207e-05
+      },
+      "energy_ratio": {
+        "mean": 0.0004474964442538503,
+        "min": 0.0001553521181909753,
+        "max": 0.0007420161921391916
+      },
+      "energy_ratio_gross": {
+        "mean": 0.00044510479260357727,
+        "min": 0.00017501326404061786,
+        "max": 0.0007331308987309918
+      },
+      "share_of_generation": {
+        "latency": {
+          "estimate": 0.0008020171573087312,
+          "low": -0.000532174682063067,
+          "high": 0.002094250906653443,
+          "upper_one_sided": 0.002094250906653443
+        },
+        "energy": {
+          "mean": 0.003686269572097854,
+          "min": 0.0012594717357347711,
+          "max": 0.0062796376371808925
+        }
+      },
+      "primary_test": {
+        "latency_upper_97_5": 7.796836630905207e-05,
+        "energy_bound_max_of_repeats": 0.0007420161921391916,
+        "cheaper": true
+      }
+    },
+    "primary": {
+      "latency_upper_97_5": 7.796836630905207e-05,
+      "energy_bound_max_of_repeats": 0.0007420161921391916,
+      "cheaper": true
+    }
+  },
+  "exogenous": {
+    "pair": "exogenous",
+    "lynx": {
+      "best_batch": 32,
+      "latency_p50_s": 17.84345604000846,
+      "latency_p95_s": 25.4209124929912
+    },
+    "full": {
+      "best_batch": 32,
+      "latency_p50_s": 0.16258542998693884,
+      "latency_p95_s": 0.19032234299229459,
+      "latency_ratio": {
+        "estimate": 0.009111767900926314,
+        "low": 0.008357642443841021,
+        "high": 0.009556050952070908,
+        "upper_one_sided": 0.009556050952070908
+      },
+      "energy_ratio": {
+        "mean": 0.05246510294554223,
+        "min": 0.05163703053027787,
+        "max": 0.05372738202339198
+      },
+      "energy_ratio_gross": {
+        "mean": 0.05086377508682385,
+        "min": 0.05058577512399577,
+        "max": 0.051116565872120524
+      },
+      "throughput_cost_ratio": {
+        "mean": 0.04111468729032212,
+        "min": 0.04087462854823421,
+        "max": 0.041301744541976215
+      },
+      "primary_test": {
+        "latency_upper_97_5": 0.009556050952070908,
+        "energy_bound_max_of_repeats": 0.05372738202339198,
+        "cheaper": true
+      }
+    },
+    "truncated": {
+      "best_batch": 32,
+      "latency_p50_s": 0.09747789001557976,
+      "latency_p95_s": 0.11414012400899083,
+      "latency_ratio": {
+        "estimate": 0.00546294898236169,
+        "low": 0.005048147524139333,
+        "high": 0.0057506908951105535,
+        "upper_one_sided": 0.0057506908951105535
+      },
+      "energy_ratio": {
+        "mean": 0.031156114931981282,
+        "min": 0.030688946118773142,
+        "max": 0.031981611140470906
+      },
+      "energy_ratio_gross": {
+        "mean": 0.030220761822824616,
+        "min": 0.030009287649453646,
+        "max": 0.03029343966424281
+      },
+      "throughput_cost_ratio": {
+        "mean": 0.024561356534551458,
+        "min": 0.024431268889046426,
+        "max": 0.024669724471579856
+      },
+      "primary_test": {
+        "latency_upper_97_5": 0.0057506908951105535,
+        "energy_bound_max_of_repeats": 0.031981611140470906,
+        "cheaper": true
+      }
+    },
+    "primary": {
+      "latency_upper_97_5": 0.009556050952070908,
+      "energy_bound_max_of_repeats": 0.05372738202339198,
+      "cheaper": true
+    }
+  },
+  "h2_supported": true
+}

@@ -1,0 +1,2 @@
+run: runs/20261012-021059-logo-llama-3.1-8b-ragtruth-llama-2-7b-chat
+artifact: artifacts\probes\llama-3.1-8b-w8\reader-ragtruth-logo\llama-2-7b-chat\1bf49cbe1fe95ea3

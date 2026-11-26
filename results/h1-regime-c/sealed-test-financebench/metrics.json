@@ -1,0 +1,17 @@
+{
+  "test_set_id": "halubench:test:FinanceBench:2684ca4468b02994",
+  "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+  "n": 1000,
+  "prevalence": 0.5,
+  "auroc": 0.551908,
+  "auroc_low": 0.5165758165546376,
+  "auroc_high": 0.5871641743264828,
+  "auprc": 0.5297300820080371,
+  "brier": 0.3442757264479469,
+  "ece": 0.27834180763795835,
+  "threshold": 0.4427703182568451,
+  "tpr": 0.564,
+  "fpr": 0.468,
+  "precision": 0.5465116279069767,
+  "retest": false
+}

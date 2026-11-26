@@ -1,0 +1,42 @@
+{
+  "held_out": "llama-2-7b-chat",
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\reader-ragtruth-logo\\llama-2-7b-chat\\1bf49cbe1fe95ea3",
+  "artifact_id": "1bf49cbe1fe95ea3b40e37f774185b34e9ad0e65a30ef79c5f254f8543a46910",
+  "selected": "final/L18/C=0.01",
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8804013323584369,
+    "auroc_low": 0.8737442794977668,
+    "auroc_high": 0.8870333188207752,
+    "n_boot": 1000
+  },
+  "n_test": 450,
+  "prevalence": 0.5022222222222222,
+  "auroc": 0.832194216182048,
+  "auroc_one_sided_lower": 0.7848899198689439,
+  "success": true,
+  "fold_metrics": {
+    "test_set_id": "ragtruth:test:generator=llama-2-7b-chat:2684ca4468b02994",
+    "artifact_id": "1bf49cbe1fe95ea3b40e37f774185b34e9ad0e65a30ef79c5f254f8543a46910",
+    "n": 450,
+    "prevalence": 0.5022222222222222,
+    "auroc": 0.832194216182048,
+    "auroc_low": 0.7939087895473936,
+    "auroc_high": 0.8681139257532987,
+    "auprc": 0.8272930358721728,
+    "brier": 0.1674212548315806,
+    "ece": 0.05188848725995881,
+    "threshold": 0.38963775487005853,
+    "tpr": 0.8407079646017699,
+    "fpr": 0.3169642857142857,
+    "precision": 0.7279693486590039,
+    "retest": false
+  },
+  "reference_auroc": 0.8552465233881164,
+  "cost_of_transfer": -0.023052307206068323,
+  "cost_of_transfer_ci95": [
+    -0.03928863918855249,
+    -0.007426997354497277
+  ],
+  "retained_share": 0.9351089857651244
+}

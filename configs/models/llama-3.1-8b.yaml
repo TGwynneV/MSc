@@ -1,0 +1,13 @@
+key: llama-3.1-8b
+hf_id: meta-llama/Llama-3.1-8B-Instruct
+revision: 0e9e39f249a16976918f6564b8830bc894c89659
+family: llama
+hidden_size: 4096
+num_layers: 32
+licence: Llama 3.1 Community License
+gated: true
+commercial_use: true
+roles: [reader, generator]
+default_precision: w8
+chat_template_kwargs:
+  date_string: 26 Sep 2026

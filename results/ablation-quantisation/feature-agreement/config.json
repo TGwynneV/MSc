@@ -1,0 +1,9 @@
+{
+  "command": "probe feature-agreement",
+  "a": "C:\\Users\\tomgw\\dev\\daimonion\\data\\features\\2684ca4468b02994\\ragtruth-w8",
+  "b": "C:\\Users\\tomgw\\dev\\daimonion\\data\\features\\464246065754424e\\ragtruth-bf16-first19",
+  "position": "final",
+  "layer": "L19",
+  "split": "test",
+  "subset": "QA"
+}

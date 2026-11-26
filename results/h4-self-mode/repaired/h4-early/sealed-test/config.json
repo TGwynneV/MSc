@@ -1,0 +1,11 @@
+{
+  "command": "probe test",
+  "artifact": "artifacts\\probes\\llama-3.1-8b-w8\\self-squad_v2-pre_answer-repaired\\5a04ea1f1d3031f8",
+  "artifact_id": "5a04ea1f1d3031f8bf1b7b381bd382f0dbb9e80c2776ab8bcbf1273db6e17de4",
+  "dataset": "squad_v2",
+  "split": "test",
+  "subset": null,
+  "labels": "repaired",
+  "allow_retest": true,
+  "note": "Exploratory label-sensitivity analysis (h4_self_mode.yaml, exploratory_label_sensitivity_2026-10-12)"
+}

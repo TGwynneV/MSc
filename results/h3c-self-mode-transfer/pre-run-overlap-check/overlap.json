@@ -1,0 +1,9 @@
+{
+  "dataset": "halueval",
+  "against": "squad_v2:train",
+  "definition": "a passage sentence of >= 8 words equals a reference sentence (lower-cased, whitespace collapsed)",
+  "n_questions": 10000,
+  "n_reference_documents": 3248,
+  "n_overlapping_questions": 0,
+  "share_overlapping": 0.0
+}

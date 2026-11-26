@@ -1,0 +1,11 @@
+key: lynx-8b
+hf_id: PatronusAI/Llama-3-Patronus-Lynx-8B-Instruct
+revision: 5523f869eb5eecb4bca417b6e6d3532e746a9664
+family: llama
+hidden_size: 4096
+num_layers: 32
+licence: CC-BY-NC-4.0 (benchmark use only)
+gated: false
+commercial_use: false
+roles: [judge]
+default_precision: w8

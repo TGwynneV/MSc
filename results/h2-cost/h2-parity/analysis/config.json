@@ -1,0 +1,5 @@
+{
+  "command": "bench parity-analyse",
+  "run": "runs\\20261028-170815-bench-parity-both",
+  "h2_run": "runs\\20261020-223210-bench-both"
+}

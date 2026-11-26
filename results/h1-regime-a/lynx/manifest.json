@@ -1,0 +1,21 @@
+{
+  "model_key": "lynx-8b",
+  "revision": "5523f869eb5eecb4bca417b6e6d3532e746a9664",
+  "precision": "w8",
+  "prompt": "model-card template (verbatim)",
+  "decoding": "greedy",
+  "max_new_tokens": 600,
+  "pass_token_ids": [
+    10175,
+    12465,
+    50892,
+    51935
+  ],
+  "fail_token_ids": [
+    20094,
+    34207,
+    38073,
+    40745
+  ],
+  "context_limit": 8192
+}

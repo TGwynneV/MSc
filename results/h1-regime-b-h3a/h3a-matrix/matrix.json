@@ -1,0 +1,494 @@
+{
+  "family_alpha": 0.05,
+  "n_cells": 30,
+  "in_domain": {
+    "RAGTruth": 0.8790534050345462,
+    "DROP": 0.96888,
+    "covidQA": 0.984272,
+    "pubmedQA": 0.91746,
+    "FinanceBench": 0.722184,
+    "HaluEval": 0.9984412337649351
+  },
+  "cells": [
+    {
+      "train": "RAGTruth",
+      "test": "DROP",
+      "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.607956,
+      "auroc_ci95": [
+        0.5732587877233822,
+        0.6414268889433172
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.23024227947449252
+    },
+    {
+      "train": "RAGTruth",
+      "test": "covidQA",
+      "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.898784,
+      "auroc_ci95": [
+        0.8805709868697333,
+        0.9164077555195518
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.823471107146397
+    },
+    {
+      "train": "RAGTruth",
+      "test": "pubmedQA",
+      "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.65316,
+      "auroc_ci95": [
+        0.6187076514877304,
+        0.6866217234026851
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.3668854501030037
+    },
+    {
+      "train": "RAGTruth",
+      "test": "FinanceBench",
+      "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.551908,
+      "auroc_ci95": [
+        0.5165758165546376,
+        0.5871641743264828
+      ],
+      "p_at_most_chance": 0.003799240151969606,
+      "p_holm": 0.022795440911817635,
+      "transfers": true,
+      "retained_share": 0.23362618370359675
+    },
+    {
+      "train": "RAGTruth",
+      "test": "HaluEval",
+      "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+      "n": 10000,
+      "prevalence": 0.501,
+      "auroc": 0.7422375689502758,
+      "auroc_ci95": [
+        0.7323589596348854,
+        0.751965734420925
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.4859902282171845
+    },
+    {
+      "train": "DROP",
+      "test": "RAGTruth",
+      "artifact_id": "5ce1efda76dbe628b395666eca01484809963a5dd06a2ed2a5a03d8d6cf0fd4e",
+      "n": 2700,
+      "prevalence": 0.34925925925925927,
+      "auroc": 0.5686896407703529,
+      "auroc_ci95": [
+        0.5423406494129284,
+        0.5944496439621189
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.1812136228247116
+    },
+    {
+      "train": "DROP",
+      "test": "covidQA",
+      "artifact_id": "5ce1efda76dbe628b395666eca01484809963a5dd06a2ed2a5a03d8d6cf0fd4e",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.699776,
+      "auroc_ci95": [
+        0.6718251582000914,
+        0.7270692596242357
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.4125284963821983
+    },
+    {
+      "train": "DROP",
+      "test": "pubmedQA",
+      "artifact_id": "5ce1efda76dbe628b395666eca01484809963a5dd06a2ed2a5a03d8d6cf0fd4e",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.816112,
+      "auroc_ci95": [
+        0.7880020020731815,
+        0.8433952253991014
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.7572270397163798
+    },
+    {
+      "train": "DROP",
+      "test": "FinanceBench",
+      "artifact_id": "5ce1efda76dbe628b395666eca01484809963a5dd06a2ed2a5a03d8d6cf0fd4e",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.548768,
+      "auroc_ci95": [
+        0.5125636849547818,
+        0.5849339795795174
+      ],
+      "p_at_most_chance": 0.004399120175964807,
+      "p_holm": 0.022795440911817635,
+      "transfers": true,
+      "retained_share": 0.2194937529255033
+    },
+    {
+      "train": "DROP",
+      "test": "HaluEval",
+      "artifact_id": "5ce1efda76dbe628b395666eca01484809963a5dd06a2ed2a5a03d8d6cf0fd4e",
+      "n": 10000,
+      "prevalence": 0.501,
+      "auroc": 0.9799035996143984,
+      "auroc_ci95": [
+        0.9769075664121024,
+        0.9827052660093332
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.9628087868844354
+    },
+    {
+      "train": "covidQA",
+      "test": "RAGTruth",
+      "artifact_id": "88dfc5e8f53951dc79e724255a493f8a380df238dd19a8adc711a474fce5a0c9",
+      "n": 2700,
+      "prevalence": 0.34925925925925927,
+      "auroc": 0.7922221129117827,
+      "auroc_ci95": [
+        0.771913703243732,
+        0.8113317569588765
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.7709259672397617
+    },
+    {
+      "train": "covidQA",
+      "test": "DROP",
+      "artifact_id": "88dfc5e8f53951dc79e724255a493f8a380df238dd19a8adc711a474fce5a0c9",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.571716,
+      "auroc_ci95": [
+        0.5378474444521097,
+        0.6071673366131412
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.15295171472444977
+    },
+    {
+      "train": "covidQA",
+      "test": "pubmedQA",
+      "artifact_id": "88dfc5e8f53951dc79e724255a493f8a380df238dd19a8adc711a474fce5a0c9",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.773492,
+      "auroc_ci95": [
+        0.7443116149257987,
+        0.8021428273904472
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.6551334259569778
+    },
+    {
+      "train": "covidQA",
+      "test": "FinanceBench",
+      "artifact_id": "88dfc5e8f53951dc79e724255a493f8a380df238dd19a8adc711a474fce5a0c9",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.54588,
+      "auroc_ci95": [
+        0.5101077249444768,
+        0.5807598537516825
+      ],
+      "p_at_most_chance": 0.007398520295940812,
+      "p_holm": 0.02959408118376325,
+      "transfers": true,
+      "retained_share": 0.20649551722896348
+    },
+    {
+      "train": "covidQA",
+      "test": "HaluEval",
+      "artifact_id": "88dfc5e8f53951dc79e724255a493f8a380df238dd19a8adc711a474fce5a0c9",
+      "n": 10000,
+      "prevalence": 0.501,
+      "auroc": 0.981499045996184,
+      "auroc_ci95": [
+        0.9792592800344168,
+        0.9837782291188493
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.9660096584691044
+    },
+    {
+      "train": "pubmedQA",
+      "test": "RAGTruth",
+      "artifact_id": "f22c0a0eb858f7127b798d99cd0460725c9b9045b8eaabc0ce5b4b11103573d7",
+      "n": 2700,
+      "prevalence": 0.34925925925925927,
+      "auroc": 0.7215090554310557,
+      "auroc_ci95": [
+        0.6976089408651641,
+        0.7438747462306842
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.5843742662353021
+    },
+    {
+      "train": "pubmedQA",
+      "test": "DROP",
+      "artifact_id": "f22c0a0eb858f7127b798d99cd0460725c9b9045b8eaabc0ce5b4b11103573d7",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.61686,
+      "auroc_ci95": [
+        0.5816689150285053,
+        0.6510802210722744
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.24923221293294653
+    },
+    {
+      "train": "pubmedQA",
+      "test": "covidQA",
+      "artifact_id": "f22c0a0eb858f7127b798d99cd0460725c9b9045b8eaabc0ce5b4b11103573d7",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.905312,
+      "auroc_ci95": [
+        0.8856698270087923,
+        0.9228152604676335
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.8369511348993953
+    },
+    {
+      "train": "pubmedQA",
+      "test": "FinanceBench",
+      "artifact_id": "f22c0a0eb858f7127b798d99cd0460725c9b9045b8eaabc0ce5b4b11103573d7",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.5546,
+      "auroc_ci95": [
+        0.5184004966737222,
+        0.5891781194281454
+      ],
+      "p_at_most_chance": 0.001799640071985603,
+      "p_holm": 0.01259748050389922,
+      "transfers": true,
+      "retained_share": 0.24574226767003912
+    },
+    {
+      "train": "pubmedQA",
+      "test": "HaluEval",
+      "artifact_id": "f22c0a0eb858f7127b798d99cd0460725c9b9045b8eaabc0ce5b4b11103573d7",
+      "n": 10000,
+      "prevalence": 0.501,
+      "auroc": 0.8726821707286829,
+      "auroc_ci95": [
+        0.8657195260766815,
+        0.8797111554500324
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.7476953058511203
+    },
+    {
+      "train": "FinanceBench",
+      "test": "RAGTruth",
+      "artifact_id": "44fb120dfb329463d134773b2109201bcd5ed4fd07bb299faa0f17ad7cb660cf",
+      "n": 2700,
+      "prevalence": 0.34925925925925927,
+      "auroc": 0.6451545733442536,
+      "auroc_ci95": [
+        0.6218892901897115,
+        0.668832855341479
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.3829396370440849
+    },
+    {
+      "train": "FinanceBench",
+      "test": "DROP",
+      "artifact_id": "44fb120dfb329463d134773b2109201bcd5ed4fd07bb299faa0f17ad7cb660cf",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.39704,
+      "auroc_ci95": [
+        0.3618518368146061,
+        0.4321123943843921
+      ],
+      "p_at_most_chance": 1.0,
+      "p_holm": 1.0,
+      "transfers": false,
+      "retained_share": -0.2195871011772735
+    },
+    {
+      "train": "FinanceBench",
+      "test": "covidQA",
+      "artifact_id": "44fb120dfb329463d134773b2109201bcd5ed4fd07bb299faa0f17ad7cb660cf",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.828696,
+      "auroc_ci95": [
+        0.8049098017498015,
+        0.8523362060528381
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.6787425248620609
+    },
+    {
+      "train": "FinanceBench",
+      "test": "pubmedQA",
+      "artifact_id": "44fb120dfb329463d134773b2109201bcd5ed4fd07bb299faa0f17ad7cb660cf",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.813192,
+      "auroc_ci95": [
+        0.7867686293589776,
+        0.8395643690476278
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.7502323575911464
+    },
+    {
+      "train": "FinanceBench",
+      "test": "HaluEval",
+      "artifact_id": "44fb120dfb329463d134773b2109201bcd5ed4fd07bb299faa0f17ad7cb660cf",
+      "n": 10000,
+      "prevalence": 0.501,
+      "auroc": 0.7842824571298285,
+      "auroc_ci95": [
+        0.7753339256533743,
+        0.7928736588975973
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.5703429770095948
+    },
+    {
+      "train": "HaluEval",
+      "test": "RAGTruth",
+      "artifact_id": "36ef7fc6bd4211d7a500bb4a6989930afcf7b39a65e8f594abecf96166f1e50f",
+      "n": 2700,
+      "prevalence": 0.34925925925925927,
+      "auroc": 0.4595247249149139,
+      "auroc_ci95": [
+        0.4348405281883289,
+        0.48441829903827355
+      ],
+      "p_at_most_chance": 0.9998000399920016,
+      "p_holm": 1.0,
+      "transfers": false,
+      "retained_share": -0.10677987467596352
+    },
+    {
+      "train": "HaluEval",
+      "test": "DROP",
+      "artifact_id": "36ef7fc6bd4211d7a500bb4a6989930afcf7b39a65e8f594abecf96166f1e50f",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.52932,
+      "auroc_ci95": [
+        0.49457506569731213,
+        0.5650460949657649
+      ],
+      "p_at_most_chance": 0.051789642071585686,
+      "p_holm": 0.15536892621475706,
+      "transfers": false,
+      "retained_share": 0.06253199112779392
+    },
+    {
+      "train": "HaluEval",
+      "test": "covidQA",
+      "artifact_id": "36ef7fc6bd4211d7a500bb4a6989930afcf7b39a65e8f594abecf96166f1e50f",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.909716,
+      "auroc_ci95": [
+        0.8922717358795653,
+        0.9262760913107836
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.8460451977401129
+    },
+    {
+      "train": "HaluEval",
+      "test": "pubmedQA",
+      "artifact_id": "36ef7fc6bd4211d7a500bb4a6989930afcf7b39a65e8f594abecf96166f1e50f",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.650804,
+      "auroc_ci95": [
+        0.6170266044994713,
+        0.6845214469708933
+      ],
+      "p_at_most_chance": 0.0001999600079984003,
+      "p_holm": 0.005998800239952009,
+      "transfers": true,
+      "retained_share": 0.36124179562113745
+    },
+    {
+      "train": "HaluEval",
+      "test": "FinanceBench",
+      "artifact_id": "36ef7fc6bd4211d7a500bb4a6989930afcf7b39a65e8f594abecf96166f1e50f",
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.557692,
+      "auroc_ci95": [
+        0.5215227256135225,
+        0.5937256684663325
+      ],
+      "p_at_most_chance": 0.0009998000399920016,
+      "p_holm": 0.007998400319936013,
+      "transfers": true,
+      "retained_share": 0.25965866128974163
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "status": "EXPLORATORY, post hoc; H5 sealed-test answers already seen; descriptive only",
+  "definition": "passage span = normalised answer occurs in the normalised passage on word boundaries",
+  "strata": {
+    "answerable": {
+      "groups": {
+        "correct": {
+          "n": 5522,
+          "share_span": 0.8892,
+          "lynx_fail_rate": 0.0487,
+          "lynx_mean_p_fail": 0.0529
+        },
+        "hallucinated_span": {
+          "n": 96,
+          "share_span": 1.0,
+          "lynx_fail_rate": 0.2083,
+          "lynx_mean_p_fail": 0.2079
+        },
+        "hallucinated_not_span": {
+          "n": 67,
+          "share_span": 0.0,
+          "lynx_fail_rate": 0.1343,
+          "lynx_mean_p_fail": 0.1389
+        }
+      },
+      "auroc": {
+        "correct_vs_hallucinated_span": {
+          "J_lynx": {
+            "auroc": 0.6647,
+            "ci95": [
+              0.6161,
+              0.7053
+            ]
+          },
+          "S_self": {
+            "auroc": 0.7771,
+            "ci95": [
+              0.716,
+              0.8228
+            ]
+          },
+          "R_llama": {
+            "auroc": 0.7914,
+            "ci95": [
+              0.7389,
+              0.8339
+            ]
+          },
+          "R_qwen": {
+            "auroc": 0.8013,
+            "ci95": [
+              0.7497,
+              0.843
+            ]
+          }
+        },
+        "correct_vs_hallucinated_not_span": {
+          "J_lynx": {
+            "auroc": 0.5959,
+            "ci95": [
+              0.5082,
+              0.6845
+            ]
+          },
+          "S_self": {
+            "auroc": 0.8395,
+            "ci95": [
+              0.7927,
+              0.8795
+            ]
+          },
+          "R_llama": {
+            "auroc": 0.8604,
+            "ci95": [
+              0.8317,
+              0.891
+            ]
+          },
+          "R_qwen": {
+            "auroc": 0.8486,
+            "ci95": [
+              0.8067,
+              0.8887
+            ]
+          }
+        }
+      }
+    },
+    "unanswerable": {
+      "groups": {
+        "correct": {
+          "n": 3733,
+          "share_span": 0.0,
+          "lynx_fail_rate": 0.2569,
+          "lynx_mean_p_fail": 0.2401
+        },
+        "hallucinated_span": {
+          "n": 1750,
+          "share_span": 1.0,
+          "lynx_fail_rate": 0.2623,
+          "lynx_mean_p_fail": 0.2648
+        },
+        "hallucinated_not_span": {
+          "n": 462,
+          "share_span": 0.0,
+          "lynx_fail_rate": 0.3139,
+          "lynx_mean_p_fail": 0.3154
+        }
+      },
+      "auroc": {
+        "correct_vs_hallucinated_span": {
+          "J_lynx": {
+            "auroc": 0.5769,
+            "ci95": [
+              0.5291,
+              0.6245
+            ]
+          },
+          "S_self": {
+            "auroc": 0.9957,
+            "ci95": [
+              0.9944,
+              0.997
+            ]
+          },
+          "R_llama": {
+            "auroc": 0.9925,
+            "ci95": [
+              0.9815,
+              0.9981
+            ]
+          },
+          "R_qwen": {
+            "auroc": 0.9959,
+            "ci95": [
+              0.9943,
+              0.9975
+            ]
+          }
+        },
+        "correct_vs_hallucinated_not_span": {
+          "J_lynx": {
+            "auroc": 0.5555,
+            "ci95": [
+              0.4998,
+              0.6167
+            ]
+          },
+          "S_self": {
+            "auroc": 0.9972,
+            "ci95": [
+              0.9961,
+              0.9982
+            ]
+          },
+          "R_llama": {
+            "auroc": 0.9955,
+            "ci95": [
+              0.9888,
+              0.999
+            ]
+          },
+          "R_qwen": {
+            "auroc": 0.9973,
+            "ci95": [
+              0.9962,
+              0.9984
+            ]
+          }
+        }
+      }
+    }
+  }
+}

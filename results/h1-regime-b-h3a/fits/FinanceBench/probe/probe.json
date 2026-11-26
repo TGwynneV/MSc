@@ -1,0 +1,71 @@
+{
+  "artifact_id": "44fb120dfb329463d134773b2109201bcd5ed4fd07bb299faa0f17ad7cb660cf",
+  "version": 1,
+  "candidate": {
+    "position": "answer_last",
+    "layer": "L16",
+    "C": 0.01
+  },
+  "state": {
+    "bias": 0.01767546311020851,
+    "C": 0.01,
+    "converged": true,
+    "iterations": 73
+  },
+  "calibration": {
+    "a": 0.5390761832195967,
+    "b": 0.03863092773247021
+  },
+  "threshold": 0.4926750618723176,
+  "fingerprint": {
+    "model_key": "llama-3.1-8b",
+    "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "precision": "w8",
+    "template_id": "reader-evaluative-v1",
+    "template_hash": "e205996e4350641c",
+    "mode": "reader"
+  },
+  "training": {
+    "dataset": "halubench",
+    "mode": "reader",
+    "labels": "primary",
+    "pool": "split in {test}, labelled, subset FinanceBench",
+    "subset": "FinanceBench",
+    "n": 1000,
+    "prevalence": 0.5,
+    "n_groups": 1000,
+    "segment_id": "halubench-w8"
+  },
+  "estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.722184,
+    "auroc_low": 0.6903007644625678,
+    "auroc_high": 0.752909008138903,
+    "n_boot": 1000
+  },
+  "protocol": {
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "stage_a_C": 0.1,
+    "solver": "lbfgs-float32",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "top_k": 3,
+    "seed": 0,
+    "positions": null,
+    "layers": null
+  },
+  "provenance": {
+    "git": {
+      "commit": "dd4b2a5738beaa04d1afca2983f4bd12716d7eff",
+      "dirty": true
+    },
+    "run": "C:\\Users\\tomgw\\dev\\daimonion\\runs\\20261016-135958-fit-reader-llama-3.1-8b-halubench-FinanceBench",
+    "created": "2026-10-16T14:22:37.683703+00:00"
+  }
+}

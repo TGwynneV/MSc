@@ -1,0 +1,28 @@
+{
+  "command": "compare-detectors",
+  "dataset": "halueval-answers-llama-3.1-8b",
+  "split": "none",
+  "detectors": {
+    "S_self": "runs/20261020-190540-test-self-llama-3.1-8b-halueval-all/predictions.parquet",
+    "S_early": "runs/20261020-190554-test-self-llama-3.1-8b-halueval-all/predictions.parquet",
+    "R_llama": "runs/20261020-190609-test-reader-llama-3.1-8b-halueval-answers-llama-3.1-8b-all/predictions.parquet",
+    "R_qwen": "runs/20261020-190624-test-reader-qwen2.5-7b-halueval-answers-llama-3.1-8b-all/predictions.parquet",
+    "B_conf": "runs/20261020-190658-versus-logprob-self-llama-3.1-8b-halueval/baseline_predictions.parquet",
+    "J_lynx": "C:\\Users\\tomgw\\dev\\daimonion\\data\\baselines\\lynx-8b-w8\\halueval-answers-llama-3.1-8b-none"
+  },
+  "versus_chance": [
+    "S_self",
+    "S_early"
+  ],
+  "primary": [
+    "S_self:R_llama",
+    "S_self:R_qwen",
+    "S_self:B_conf",
+    "S_self:J_lynx"
+  ],
+  "primary_stratum": "all",
+  "family_alpha": 0.05,
+  "n_boot": 5000,
+  "n_test": 8457,
+  "lynx_unparseable_excluded": 0
+}

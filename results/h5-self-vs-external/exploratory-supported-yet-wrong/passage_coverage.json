@@ -1,0 +1,14 @@
+{
+  "answerable": {
+    "n_non_span_hallucinated": 67,
+    "median_coverage": 0.5,
+    "share_coverage_ge_0.8": 0.388,
+    "share_coverage_1.0": 0.104
+  },
+  "unanswerable": {
+    "n_non_span_hallucinated": 462,
+    "median_coverage": 0.917,
+    "share_coverage_ge_0.8": 0.736,
+    "share_coverage_1.0": 0.407
+  }
+}

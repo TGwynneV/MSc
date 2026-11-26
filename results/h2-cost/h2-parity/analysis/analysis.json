@@ -1,0 +1,98 @@
+{
+  "endogenous": {
+    "lynx": {
+      "bf16_latency_p50_s": 3.645806966776339,
+      "w8_latency_p50_s": 12.74139754998032,
+      "bf16_s_per_token": 0.025765195005041822,
+      "w8_s_per_token": 0.08985899582867055
+    },
+    "w8_penalty": {
+      "J@L8": 2.80984452593736,
+      "J@L16": 3.2255726073271735,
+      "N@L16": 2.875372175974417,
+      "J@L24": 3.394325362971735,
+      "N@L24": 3.0474673510502144
+    },
+    "probe": {
+      "added_latency_p50_s": 0.0002273874415550381,
+      "added_latency_by_depth_p50_s": {
+        "L16": -0.0024889500346034765,
+        "L24": 0.0031520999036729336
+      },
+      "share_of_generation_latency": {
+        "estimate": 0.0013243744302540751,
+        "low": -0.0051470637958480605,
+        "high": 0.013325213442467378,
+        "upper_one_sided": 0.013325213442467378
+      },
+      "latency_ratio_bf16": {
+        "estimate": 6.23695778814358e-05,
+        "low": -0.0002436891262914338,
+        "high": 0.0006050281055160683,
+        "upper_one_sided": 0.0006050281055160683
+      },
+      "energy_ratio_bf16": {
+        "mean": -0.0011361444470829082,
+        "min": -0.002575530533988278,
+        "max": 0.0009015202526097835
+      }
+    },
+    "validation": {
+      "lynx_w8_vs_h2_median_rel_error": 0.0027581651314402375,
+      "lynx_linearity_bf16": 0.027082543133090796,
+      "lynx_linearity_w8": 0.0029384351613351437,
+      "passed": true
+    },
+    "primary_test": {
+      "latency_upper_97_5": 0.0006050281055160683,
+      "energy_bound_max_of_repeats": 0.0009015202526097835,
+      "cheaper": true,
+      "claim_allowed": true
+    }
+  },
+  "exogenous": {
+    "lynx": {
+      "bf16_latency_p50_s": 5.1425822001183406,
+      "w8_latency_p50_s": 16.96004371671006,
+      "bf16_s_per_token": 0.02789740185836048,
+      "w8_s_per_token": 0.09110015801369424
+    },
+    "w8_penalty": {
+      "J@L8": 2.7453866244240532,
+      "E@L8": 1.6456019213544535,
+      "J@L16": 3.049400507160291,
+      "E@L16": 1.676765565513036,
+      "J@L24": 3.213490620334598,
+      "E@L24": 1.6980144811614788
+    },
+    "probe": {
+      "bf16_latency_p50_s": 0.09745440909238015,
+      "latency_ratio_bf16": {
+        "estimate": 0.018950481547993055,
+        "low": 0.0160755169091557,
+        "high": 0.021619011113682855,
+        "upper_one_sided": 0.021619011113682855
+      },
+      "energy_ratio_bf16": {
+        "mean": 0.03617683300506824,
+        "min": 0.03583718469827706,
+        "max": 0.0364717411949579
+      }
+    },
+    "validation": {
+      "lynx_w8_vs_h2_median_rel_error": 0.012537117639335352,
+      "lynx_linearity_bf16": 0.01514451322600674,
+      "lynx_linearity_w8": 0.003247867284601306,
+      "probe_w8_vs_h2_median_rel_error": 0.012360851353339239,
+      "probe_linearity_bf16": 0.0061933601309387565,
+      "probe_linearity_w8": 0.0041743585692172545,
+      "passed": true
+    },
+    "primary_test": {
+      "latency_upper_97_5": 0.021619011113682855,
+      "energy_bound_max_of_repeats": 0.0364717411949579,
+      "cheaper": true,
+      "claim_allowed": true
+    }
+  }
+}

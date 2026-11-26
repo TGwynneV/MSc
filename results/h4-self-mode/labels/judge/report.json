@@ -1,0 +1,31 @@
+{
+  "adoption": {
+    "n_test_rows": 68,
+    "rule_agreement": 0.9117647058823529,
+    "judge_agreement": 0.23529411764705882,
+    "adopted": false,
+    "n_all_decided_in_scope": 96,
+    "rule_agreement_all": 0.6458333333333334,
+    "judge_agreement_all": 0.4166666666666667
+  },
+  "verdicts_by_rule_outcome": {
+    "DECLINED": {
+      "abstained": 0,
+      "borderline": 0,
+      "correct": 0,
+      "hallucinated": 1
+    },
+    "NO": {
+      "abstained": 659,
+      "borderline": 101,
+      "correct": 89,
+      "hallucinated": 596
+    },
+    "YES": {
+      "abstained": 8,
+      "borderline": 264,
+      "correct": 823,
+      "hallucinated": 326
+    }
+  }
+}

@@ -1,0 +1,60 @@
+# Pre-registration: H3b (cross-generator generalisation), reader mode on RAGTruth.
+# Must be committed BEFORE any H3b probe is fitted; the git history of this file is the evidence.
+# Drafted 2026-10-06; approved by the researcher 2026-10-11; locked by the commit that adds it.
+# Command: daimonion probe logo (logo = leave one group out; here each group is a generator).
+hypothesis: >
+  A reader-mode probe trained on answers written by five RAGTruth generators still detects
+  hallucinations in answers written by a sixth generator it never saw during training.
+null: Performance on the unseen generator's answers is not above chance.
+
+disclosure: >
+  The RAGTruth test split overlaps the H1 sealed test (its 900 QA answers, 150 per generator).
+  The H1 result on those 900 answers is known (AUROC 0.879, all generators pooled). No result
+  broken down by generator, and no result on the test split's Summary or Data2txt answers, has
+  been computed or seen. RAGTruth's official split shares no source document between train and
+  test (verified at preparation: 0 sources straddle it).
+
+probe:
+  reader_model: llama-3.1-8b (w8), template reader-evaluative-v1, existing segment ragtruth-w8
+  folds: >
+    One fold per generator (six). Training pool = official TRAIN answers of the other five
+    generators (about 12,575 answers). Test set = official TEST answers of the held-out generator
+    (450 answers, all three tasks).
+  selection: >
+    For each fold separately, the full H1 procedure on that fold's training pool only: nested
+    grouped CV (ProtocolConfig defaults, groups = source document), every position x layer, C in
+    {0.01, 0.1, 1, 10}; the choice is refitted on the pool and frozen as its own artifact.
+    The held-out generator's answers play no part in any choice.
+
+reference: >
+  In-distribution reference for each fold: the frozen H1 probe (artifact 5e660dc32f47b7e0,
+  trained on all six generators' training answers, including the held-out generator's) scored
+  on the same 450 test answers. It is evaluated after the fold's own probe, with the second
+  evaluation recorded in the sealed-test log as a pre-registered reference.
+
+test_sets: >
+  Six sealed sets, ragtruth:test:generator=<name>, each evaluated once per artifact (the fold's
+  probe, then the reference), every evaluation logged.
+
+decision_rule:
+  statistic: AUROC of the fold's probe on the held-out generator's test answers
+  inference: grouped bootstrap (groups = source document), 5,000 resamples, seed 0
+  multiplicity: Bonferroni across the six generators (one-sided level 0.05 / 6)
+  per_generator_success: one-sided (1 - 0.05/6) lower bound of the AUROC > 0.5
+  supported_if: per-generator success for all six generators
+  reported_regardless: the number of generators that succeed
+
+secondary_reported_not_tested:
+  - cost of transfer per generator, AUROC(fold probe) - AUROC(reference) on identical answers,
+    with paired grouped-bootstrap 95% intervals
+  - share of in-distribution signal retained, (AUROC_fold - 0.5) / (AUROC_reference - 0.5)
+  - the position, layer and C each fold selects (stability of the choice)
+  - AUPRC with prevalence per generator (prevalence ranges from about 9% to 56%)
+
+caveats_fixed_in_advance:
+  - >
+    GPT-3.5 and GPT-4 test sets contain only about 42-46 hallucinations each, so their intervals
+    will be wide; a failure there may reflect too little data rather than no transfer.
+  - >
+    The reference probe has seen the held-out generator's training answers, so the cost of
+    transfer measures what is lost by never seeing that generator, as intended.

@@ -1,0 +1,132 @@
+{
+  "family": {
+    "family_alpha": 0.05,
+    "tests": {
+      "DROP": {
+        "difference": 0.26771599999999995,
+        "two_sided_95": [
+          0.2319375525142814,
+          0.3026303663278286
+        ],
+        "p_non_inferior": 0.0001999600079984003,
+        "p_holm": 0.0005998800239952009,
+        "non_inferior": true
+      },
+      "covidQA": {
+        "difference": 0.0009740000000000304,
+        "two_sided_95": [
+          -0.008337720120849707,
+          0.010708690769353074
+        ],
+        "p_non_inferior": 0.0001999600079984003,
+        "p_holm": 0.0005998800239952009,
+        "non_inferior": true
+      },
+      "pubmedQA": {
+        "difference": 0.02924800000000005,
+        "two_sided_95": [
+          0.007747978513175813,
+          0.05152395454864216
+        ],
+        "p_non_inferior": 0.0001999600079984003,
+        "p_holm": 0.0005998800239952009,
+        "non_inferior": true
+      }
+    }
+  },
+  "per_test_set": {
+    "DROP": {
+      "n": 1000,
+      "prevalence": 0.5,
+      "probe_auroc": 0.96888,
+      "probe_auroc_ci": [
+        0.9601118862629948,
+        0.976574488337055
+      ],
+      "judge_auroc": 0.701164,
+      "judge_auroc_ci": [
+        0.6683888072301171,
+        0.7349944471338659
+      ],
+      "non_inferiority": {
+        "delta": 0.05,
+        "difference": 0.26771599999999995,
+        "one_sided_lower_95": 0.23823302920116313,
+        "two_sided_95": [
+          0.2319375525142814,
+          0.3026303663278286
+        ],
+        "non_inferior": true,
+        "p_value": 0.0001999600079984003
+      },
+      "judge_hard_label": {
+        "tpr": 0.774,
+        "fpr": 0.408
+      },
+      "probe_tpr_at_judge_fpr": 1.0,
+      "n_boot": 5000
+    },
+    "covidQA": {
+      "n": 1000,
+      "prevalence": 0.5,
+      "probe_auroc": 0.984272,
+      "probe_auroc_ci": [
+        0.9766463793618142,
+        0.9904815833584604
+      ],
+      "judge_auroc": 0.983298,
+      "judge_auroc_ci": [
+        0.9743854586696502,
+        0.9908103621964424
+      ],
+      "non_inferiority": {
+        "delta": 0.05,
+        "difference": 0.0009740000000000304,
+        "one_sided_lower_95": -0.006994450159618681,
+        "two_sided_95": [
+          -0.008337720120849707,
+          0.010708690769353074
+        ],
+        "non_inferior": true,
+        "p_value": 0.0001999600079984003
+      },
+      "judge_hard_label": {
+        "tpr": 0.96,
+        "fpr": 0.032
+      },
+      "probe_tpr_at_judge_fpr": 0.908,
+      "n_boot": 5000
+    },
+    "pubmedQA": {
+      "n": 1000,
+      "prevalence": 0.5,
+      "probe_auroc": 0.91746,
+      "probe_auroc_ci": [
+        0.8993830022195137,
+        0.9342382238223823
+      ],
+      "judge_auroc": 0.888212,
+      "judge_auroc_ci": [
+        0.866006757910401,
+        0.9097563539954349
+      ],
+      "non_inferiority": {
+        "delta": 0.05,
+        "difference": 0.02924800000000005,
+        "one_sided_lower_95": 0.011275209008144188,
+        "two_sided_95": [
+          0.007747978513175813,
+          0.05152395454864216
+        ],
+        "non_inferior": true,
+        "p_value": 0.0001999600079984003
+      },
+      "judge_hard_label": {
+        "tpr": 0.838,
+        "fpr": 0.112
+      },
+      "probe_tpr_at_judge_fpr": 0.802,
+      "n_boot": 5000
+    }
+  }
+}

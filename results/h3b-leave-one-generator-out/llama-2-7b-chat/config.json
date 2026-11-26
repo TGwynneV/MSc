@@ -1,0 +1,30 @@
+{
+  "command": "probe logo",
+  "model": "llama-3.1-8b",
+  "dataset": "ragtruth",
+  "precision": "w8",
+  "held_out": "llama-2-7b-chat",
+  "protocol": {
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "stage_a_C": 0.1,
+    "solver": "lbfgs-float32",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "top_k": 3,
+    "seed": 0,
+    "positions": null,
+    "layers": null
+  },
+  "segment": "C:\\Users\\tomgw\\dev\\daimonion\\data\\features\\2684ca4468b02994\\ragtruth-w8",
+  "n_pool": 12575,
+  "n_test": 450,
+  "reference": "artifacts\\probes\\llama-3.1-8b-w8\\reader-ragtruth\\5e660dc32f47b7e0",
+  "reference_artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+  "alpha_one_sided": 0.008333333333333333,
+  "n_boot": 5000
+}

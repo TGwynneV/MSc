@@ -1,0 +1,71 @@
+{
+  "artifact_id": "88dfc5e8f53951dc79e724255a493f8a380df238dd19a8adc711a474fce5a0c9",
+  "version": 1,
+  "candidate": {
+    "position": "answer_mean",
+    "layer": "L13",
+    "C": 0.1
+  },
+  "state": {
+    "bias": 2.139195203781128,
+    "C": 0.1,
+    "converged": true,
+    "iterations": 78
+  },
+  "calibration": {
+    "a": 0.8181229990898188,
+    "b": 0.2883528177814307
+  },
+  "threshold": 0.5939252909006477,
+  "fingerprint": {
+    "model_key": "llama-3.1-8b",
+    "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "precision": "w8",
+    "template_id": "reader-evaluative-v1",
+    "template_hash": "e205996e4350641c",
+    "mode": "reader"
+  },
+  "training": {
+    "dataset": "halubench",
+    "mode": "reader",
+    "labels": "primary",
+    "pool": "split in {test}, labelled, subset covidQA",
+    "subset": "covidQA",
+    "n": 1000,
+    "prevalence": 0.5,
+    "n_groups": 729,
+    "segment_id": "halubench-w8"
+  },
+  "estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.984272,
+    "auroc_low": 0.9765828593402208,
+    "auroc_high": 0.9905797367487785,
+    "n_boot": 1000
+  },
+  "protocol": {
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "stage_a_C": 0.1,
+    "solver": "lbfgs-float32",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "top_k": 3,
+    "seed": 0,
+    "positions": null,
+    "layers": null
+  },
+  "provenance": {
+    "git": {
+      "commit": "dd4b2a5738beaa04d1afca2983f4bd12716d7eff",
+      "dirty": true
+    },
+    "run": "C:\\Users\\tomgw\\dev\\daimonion\\runs\\20261016-132301-fit-reader-llama-3.1-8b-halubench-covidQA",
+    "created": "2026-10-16T13:42:31.388609+00:00"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "command": "bench analyse",
+  "runs": [
+    "runs\\20261020-223210-bench-both"
+  ]
+}

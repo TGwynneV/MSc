@@ -1,0 +1,10 @@
+{
+  "command": "probe test",
+  "artifact": "artifacts\\probes\\llama-3.1-8b-w8\\reader-ragtruth\\5e660dc32f47b7e0",
+  "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+  "dataset": "ragtruth",
+  "split": "test",
+  "subset": "QA",
+  "allow_retest": false,
+  "note": "H1 regime A primary endpoint (pre-registered, commit 9fb8714)"
+}

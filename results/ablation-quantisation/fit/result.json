@@ -1,0 +1,25 @@
+{
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-bf16\\reader-ragtruth-first19-final-L19-C0.01\\a3b732d6f70f0293",
+  "artifact_id": "a3b732d6f70f0293938dd20a69076f46b75de3ac0c5417bb936c84fd55340491",
+  "final": "final/L19/C=0.01",
+  "chosen_per_run": {
+    "outer0": "final/L19/C=0.01",
+    "outer1": "final/L19/C=0.01",
+    "outer2": "final/L19/C=0.01",
+    "outer3": "final/L19/C=0.01",
+    "outer4": "final/L19/C=0.01",
+    "final": "final/L19/C=0.01"
+  },
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8794128841695469,
+    "auroc_low": 0.8734755453325419,
+    "auroc_high": 0.8862696681922975,
+    "n_boot": 1000
+  },
+  "calibration": {
+    "a": 0.8731153177515687,
+    "b": -0.03772516806639508
+  },
+  "threshold": 0.4415696571911667
+}

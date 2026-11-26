@@ -1,0 +1,25 @@
+{
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\reader-ragtruth\\5e660dc32f47b7e0",
+  "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+  "final": "final/L19/C=0.01",
+  "chosen_per_run": {
+    "outer2": "final/L18/C=0.01",
+    "outer3": "final/L18/C=0.01",
+    "outer0": "final/L19/C=0.01",
+    "outer1": "final/L19/C=0.01",
+    "outer4": "final/L19/C=0.01",
+    "final": "final/L19/C=0.01"
+  },
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8790534050345462,
+    "auroc_low": 0.8729767515998785,
+    "auroc_high": 0.8854933382962059,
+    "n_boot": 1000
+  },
+  "calibration": {
+    "a": 0.869571184982405,
+    "b": -0.036743295032575785
+  },
+  "threshold": 0.4427703182568451
+}

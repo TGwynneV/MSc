@@ -1,0 +1,42 @@
+{
+  "held_out": "gpt-3.5-turbo-0613",
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\reader-ragtruth-logo\\gpt-3.5-turbo-0613\\2cf2b262d0d7651b",
+  "artifact_id": "2cf2b262d0d7651b27fafe6a9fbc8307714ed40575c4e302b17d890bf884c852",
+  "selected": "final/L19/C=0.01",
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8782504969957619,
+    "auroc_low": 0.8718710386424896,
+    "auroc_high": 0.8850578729879495,
+    "n_boot": 1000
+  },
+  "n_test": 450,
+  "prevalence": 0.10222222222222223,
+  "auroc": 0.8237731381833836,
+  "auroc_one_sided_lower": 0.7515876722158782,
+  "success": true,
+  "fold_metrics": {
+    "test_set_id": "ragtruth:test:generator=gpt-3.5-turbo-0613:2684ca4468b02994",
+    "artifact_id": "2cf2b262d0d7651b27fafe6a9fbc8307714ed40575c4e302b17d890bf884c852",
+    "n": 450,
+    "prevalence": 0.10222222222222223,
+    "auroc": 0.8237731381833836,
+    "auroc_low": 0.7664703658972982,
+    "auroc_high": 0.8753975754936121,
+    "auprc": 0.320546176774891,
+    "brier": 0.1776031759989876,
+    "ece": 0.2555300735362233,
+    "threshold": 0.5109952788946973,
+    "tpr": 0.782608695652174,
+    "fpr": 0.2896039603960396,
+    "precision": 0.23529411764705882,
+    "retest": false
+  },
+  "reference_auroc": 0.7954154111063281,
+  "cost_of_transfer": 0.028357727077055528,
+  "cost_of_transfer_ci95": [
+    -0.0022301109535472034,
+    0.05886939825222458
+  ],
+  "retained_share": 1.0959927140255008
+}

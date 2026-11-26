@@ -1,0 +1,17 @@
+key: squad_v2
+name: SQuAD 2.0
+licence: "CC BY-SA 4.0"
+commercial_use: true
+source:
+  kind: hf_dataset
+  repo: rajpurkar/squad_v2
+  revision: 3ffb306f725f7d2ce8394bc1873b24868140c412
+  files:
+    - path: squad_v2/train-00000-of-00001.parquet
+      sha256: f6da32ffb482ff463ad056477740d1bb284b96a45db3a08bee6a225ca6abf291
+    - path: squad_v2/validation-00000-of-00001.parquet
+      sha256: 0560174ab095c5ac0a8c8dc8da05f1625453c45a77e4ce9cabc6947ddfdd24cb
+options:
+  # Whole-article subsample of the ~130k training questions (the validation split is used in full as
+  # the sealed test set).
+  train_sample: 20000

@@ -1,0 +1,6 @@
+2026-10-13 22:00:51,193 INFO daimonion.evaluation.protocol: stage A: position pre_answer done
+2026-10-13 22:17:09,147 INFO daimonion.evaluation.protocol: stage A: position answer_last done
+2026-10-13 22:29:30,329 INFO daimonion.evaluation.protocol: stage A: position answer_mean done
+2026-10-13 22:46:27,089 INFO daimonion.evaluation.protocol: stage A: position final done
+2026-10-13 22:53:38,271 INFO daimonion.evaluation.protocol: chosen per run: {'outer1': 'final/L22/C=0.01', 'outer2': 'final/L20/C=0.01', 'outer0': 'final/L22/C=0.01', 'outer3': 'final/L22/C=0.01', 'outer4': 'final/L20/C=0.01', 'final': 'final/L22/C=0.01'}
+2026-10-13 22:53:38,273 INFO daimonion.evaluation.protocol: outer estimate AUROC 0.888 [0.873, 0.903]

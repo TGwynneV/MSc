@@ -1,0 +1,19 @@
+key: ragtruth
+name: RAGTruth
+licence: "MIT (annotations); source texts from CNN/DM, MS MARCO (non-commercial) and Yelp (academic use)"
+commercial_use: false
+source:
+  kind: github
+  repo: ParticleMedia/RAGTruth
+  revision: c103204b9ce28d6bbad859304bf30de72b8ed8fe
+  files:
+    - path: dataset/response.jsonl
+      sha256: e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073
+    - path: dataset/source_info.jsonl
+      sha256: 0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b
+options:
+  # Matches the official RAGTruth evaluation (CodingLL/RAGTruth_Eval compute_metrics.py), which counts
+  # every annotated span and filters no responses by quality.
+  count_implicit_true: true
+  count_due_to_null: true
+  exclude_quality: []

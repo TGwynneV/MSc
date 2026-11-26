@@ -1,0 +1,70 @@
+{
+  "artifact_id": "1ed0d3095ae408c018744a7a0ac9d3e20e21a3a3b5ac3f87c6a5499cf5bddae6",
+  "version": 1,
+  "candidate": {
+    "position": "answer_mean",
+    "layer": "L15",
+    "C": 0.01
+  },
+  "state": {
+    "bias": -4.440373420715332,
+    "C": 0.01,
+    "converged": true,
+    "iterations": 196
+  },
+  "calibration": {
+    "a": 0.5412175632537463,
+    "b": -0.500101607577557
+  },
+  "threshold": 0.12265519655209545,
+  "fingerprint": {
+    "model_key": "llama-3.1-8b",
+    "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "precision": "w8",
+    "template_id": "self-answer-v1",
+    "template_hash": "073326a3461b2724",
+    "mode": "self"
+  },
+  "training": {
+    "dataset": "squad_v2",
+    "mode": "self",
+    "labels": "primary",
+    "pool": "split in {train, none}, labelled",
+    "n": 19264,
+    "prevalence": 0.1298795681063123,
+    "n_groups": 69,
+    "segment_id": "squad_v2-self-w8"
+  },
+  "estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.866535968218624,
+    "auroc_low": 0.8516248214328395,
+    "auroc_high": 0.8814982124763495,
+    "n_boot": 1000
+  },
+  "protocol": {
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "stage_a_C": 0.1,
+    "solver": "lbfgs-float32",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "top_k": 3,
+    "seed": 0,
+    "positions": null,
+    "layers": null
+  },
+  "provenance": {
+    "git": {
+      "commit": "18d4c358747b3ca169a64feea97135b58a1214c5",
+      "dirty": true
+    },
+    "run": "C:\\Users\\tomgw\\dev\\daimonion\\runs\\20261012-202823-fit-self-llama-3.1-8b-squad_v2",
+    "created": "2026-10-12T21:25:50.536159+00:00"
+  }
+}

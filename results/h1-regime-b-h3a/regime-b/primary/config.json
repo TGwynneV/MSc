@@ -1,0 +1,13 @@
+{
+  "command": "compare-lynx-family",
+  "dataset": "halubench",
+  "lynx": "C:\\Users\\tomgw\\dev\\daimonion\\data\\baselines\\lynx-8b-w8\\halubench-all",
+  "predictions": {
+    "DROP": "runs/20261016-130346-fit-reader-llama-3.1-8b-halubench-DROP/outer_predictions.parquet",
+    "covidQA": "runs/20261016-132301-fit-reader-llama-3.1-8b-halubench-covidQA/outer_predictions.parquet",
+    "pubmedQA": "runs/20261016-134235-fit-reader-llama-3.1-8b-halubench-pubmedQA/outer_predictions.parquet"
+  },
+  "delta": 0.05,
+  "family_alpha": 0.05,
+  "n_boot": 5000
+}

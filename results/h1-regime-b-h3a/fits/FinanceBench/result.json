@@ -1,0 +1,25 @@
+{
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\reader-halubench-FinanceBench\\44fb120dfb329463",
+  "artifact_id": "44fb120dfb329463d134773b2109201bcd5ed4fd07bb299faa0f17ad7cb660cf",
+  "final": "answer_last/L16/C=0.01",
+  "chosen_per_run": {
+    "outer1": "answer_last/L15/C=0.01",
+    "outer0": "answer_last/L16/C=0.01",
+    "outer3": "answer_last/L16/C=0.01",
+    "outer4": "answer_last/L15/C=0.01",
+    "final": "answer_last/L16/C=0.01",
+    "outer2": "answer_last/L18/C=0.01"
+  },
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.722184,
+    "auroc_low": 0.6903007644625678,
+    "auroc_high": 0.752909008138903,
+    "n_boot": 1000
+  },
+  "calibration": {
+    "a": 0.5390761832195967,
+    "b": 0.03863092773247021
+  },
+  "threshold": 0.4926750618723176
+}

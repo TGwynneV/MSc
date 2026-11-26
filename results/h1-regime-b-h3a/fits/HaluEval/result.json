@@ -1,0 +1,25 @@
+{
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\reader-halubench-halueval\\36ef7fc6bd4211d7",
+  "artifact_id": "36ef7fc6bd4211d7a500bb4a6989930afcf7b39a65e8f594abecf96166f1e50f",
+  "final": "answer_last/L12/C=0.01",
+  "chosen_per_run": {
+    "final": "answer_last/L12/C=0.01",
+    "outer1": "answer_last/L14/C=0.01",
+    "outer3": "answer_last/L16/C=0.01",
+    "outer2": "final/L15/C=0.01",
+    "outer0": "answer_last/L16/C=10",
+    "outer4": "answer_last/L24/C=0.01"
+  },
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.9984412337649351,
+    "auroc_low": 0.9974764114435715,
+    "auroc_high": 0.9992292198963887,
+    "n_boot": 1000
+  },
+  "calibration": {
+    "a": 0.9823346953407829,
+    "b": 0.488885808410333
+  },
+  "threshold": 0.41109796311116165
+}

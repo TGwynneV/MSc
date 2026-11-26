@@ -1,0 +1,25 @@
+{
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\reader-squad_v2-answers-llama-3.1-8b\\fc574e65a25893f3",
+  "artifact_id": "fc574e65a25893f3f203b7f0b8b38a3f34026fc020a0fbf2e4c63a2152bcbf59",
+  "final": "final/L23/C=0.01",
+  "chosen_per_run": {
+    "outer1": "final/L17/C=0.01",
+    "outer3": "final/L18/C=0.01",
+    "outer4": "final/L18/C=0.01",
+    "outer0": "final/L19/C=0.01",
+    "outer2": "final/L22/C=0.01",
+    "final": "final/L23/C=0.01"
+  },
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8717388933382586,
+    "auroc_low": 0.854966430475341,
+    "auroc_high": 0.8873986267430367,
+    "n_boot": 1000
+  },
+  "calibration": {
+    "a": 0.8077367042842567,
+    "b": -0.20835802055596322
+  },
+  "threshold": 0.17337163164178573
+}

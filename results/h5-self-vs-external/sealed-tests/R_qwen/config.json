@@ -1,0 +1,11 @@
+{
+  "command": "probe test",
+  "artifact": "artifacts\\probes\\qwen2.5-7b-w8\\reader-squad_v2-answers-llama-3.1-8b\\2699ced783e96950",
+  "artifact_id": "2699ced783e96950aa7b55cb240312455b9c0822a857a4eb3e38dca03608594c",
+  "dataset": "squad_v2-answers-llama-3.1-8b",
+  "split": "test",
+  "subset": null,
+  "labels": "primary",
+  "allow_retest": false,
+  "note": "H5 reader probe, single pre-registered evaluation (configs/preregistration/h5_self_vs_external.yaml)"
+}

@@ -1,0 +1,14 @@
+{
+  "test": {
+    "n": 11630,
+    "hallucinated": 2375,
+    "answerable": 5685,
+    "answerable_hallucinated": 163
+  },
+  "train": {
+    "n": 19264,
+    "hallucinated": 2502,
+    "answerable": 14047,
+    "answerable_hallucinated": 760
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "n_repaired_by_judge": 1288,
+  "n_labels_changed": 692,
+  "changes": {
+    "abstained": {
+      "borderline": 0,
+      "hallucinated": 1
+    },
+    "correct": {
+      "borderline": 264,
+      "hallucinated": 326
+    },
+    "hallucinated": {
+      "borderline": 101,
+      "hallucinated": 0
+    }
+  },
+  "label_counts": {
+    "test": {
+      "primary": {
+        "0": 9255,
+        "1": 2375,
+        "-1": 243
+      },
+      "repaired": {
+        "0": 9332,
+        "1": 2359,
+        "-1": 182
+      }
+    },
+    "train": {
+      "primary": {
+        "0": 16762,
+        "1": 2502,
+        "-1": 789
+      },
+      "repaired": {
+        "0": 17275,
+        "1": 2292,
+        "-1": 486
+      }
+    }
+  }
+}

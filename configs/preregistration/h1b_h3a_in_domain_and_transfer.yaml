@@ -1,0 +1,100 @@
+# Pre-registration: H1 regime B (in-domain probes vs Lynx on Lynx's source domains) and H3a
+# (cross-dataset transfer matrix), reader mode. Both are built on one set of probe fits.
+# Must be committed BEFORE any probe is fitted on HaluBench; the git history is the evidence.
+# Drafted and approved by the researcher 2026-10-16; locked by the commit that adds it.
+
+disclosure: >
+  H1 regime C (h1_regime_c.yaml) already scored the frozen RAGTruth probe on HaluBench
+  FinanceBench (AUROC 0.552) and HaluEval (0.742); those two H3a cells are therefore known, and
+  are re-scored here by the same artifact (identical numbers expected). Lynx's HaluBench
+  judgements (September 2026) are known for FinanceBench and HaluEval (regime C); no Lynx accuracy
+  has been computed for DROP, covidQA or pubmedQA. No probe has been trained on any HaluBench data.
+
+features: >
+  Llama-3.1-8B-Instruct (w8) reading with reader-evaluative-v1: segment ragtruth-w8 (RAGTruth) and
+  segment halubench-w8 (all HaluBench items, none excluded).
+
+datasets:
+  RAGTruth: train split (15,090) for training; official test split (2,700) for testing
+  DROP: HaluBench DROP, 1,000 items (987 groups), 50% hallucinated
+  covidQA: HaluBench covidQA, 1,000 items (729 groups), 50% hallucinated
+  pubmedQA: HaluBench pubmedQA, 1,000 items, 50% hallucinated
+  FinanceBench: HaluBench FinanceBench, 1,000 items, 50% hallucinated
+  HaluEval: HaluBench halueval (HaluEval QA), 10,000 items, 50% hallucinated
+  excluded: >
+    HaluBench's RAGTruth subset (it is RAGTruth's test QA split under another format). No two
+    datasets share a document-and-question pair (checked).
+
+probes:
+  RAGTruth: the existing H1 artifact 5e660dc32f47b7e0 (trained on RAGTruth train only)
+  HaluBench_sets: >
+    For each of the five HaluBench sets, the full H1 procedure WITHIN that set (nested grouped
+    cross-validation, ProtocolConfig defaults, groups = passage + question; every position x
+    layer; C in {0.01, 0.1, 1, 10}; seed 0). HaluBench has no training split, so the outer
+    out-of-fold scores are the in-domain result (every item scored by a probe that never saw its
+    group), and the final refit on the whole set is the frozen probe used for transfer.
+
+H1_regime_B:
+  hypothesis: >
+    Given in-domain training data, the probe is non-inferior to Lynx on the datasets Lynx was
+    built from.
+  test_sets: DROP, covidQA, pubmedQA (Lynx's source domains, per Ravi et al., 2024; to verify)
+  statistic: AUROC(probe out-of-fold) - AUROC(Lynx) on identical items, per set
+  inference: >
+    Paired grouped bootstrap, 5,000 resamples, seed 0; non-inferiority p-value = share of
+    differences <= -delta, +1 corrected
+  delta: 0.05
+  multiplicity: Holm across the three sets, one-sided family-wise alpha 0.05
+  note: >
+    The probe's scores are cross-validated, not from a sealed test; the outer folds are grouped,
+    so no group straddles training and scoring. FinanceBench and HaluEval in-domain results are
+    reported against Lynx descriptively (secondary), as their regime C role is already settled.
+
+H3a:
+  hypothesis: >
+    A probe trained on one dataset, then frozen, retains detection signal on a different dataset.
+  null: AUROC on the other dataset is at or below chance (0.5)
+  cells: >
+    All 30 ordered pairs (train X, test Y), X != Y, of the six datasets. Each probe is applied
+    frozen to Y: all items of a HaluBench set, or RAGTruth's official test split.
+  statistic: AUROC of the X-trained probe on Y
+  inference: >
+    Grouped bootstrap on Y, 5,000 resamples, seed 0; p-value = share of resampled AUROCs <= 0.5,
+    +1 corrected
+  multiplicity: Holm across the 30 cells, one-sided family-wise alpha 0.05
+  transfers_if: rejected by Holm
+  sealed_test: >
+    Every cell is a sealed evaluation, logged; a test set scored by several artifacts is logged
+    with allow_retest and a note naming this file (by design: one row of the matrix per artifact).
+
+secondary_reported_not_tested:
+  - >
+    the in-domain diagonal for every dataset: the nested-CV outer estimate (RAGTruth: H1's 0.879;
+    HaluBench sets: their within-set estimates)
+  - >
+    retained share per cell, (AUROC_XY - 0.5) / (in-domain AUROC_Y - 0.5): the share of the
+    target's own in-domain signal recovered by a probe trained elsewhere
+  - the position, layer and C each within-set fit selects, and their outer-CV estimates
+  - FinanceBench and HaluEval in-domain probes against Lynx (paired differences, 95% intervals)
+
+caveats_fixed_in_advance:
+  - >
+    HaluBench's hallucinations are synthetic perturbations (GPT-4o; HaluEval by ChatGPT), and
+    HaluBench was built by Lynx's authors with the perturbation approach used for Lynx's training
+    data, which favours Lynx in regime B.
+  - >
+    In-domain HaluBench estimates come from 1,000 items each (HaluEval 10,000); a probe trained on
+    800 items may be data-limited, which bears on the matrix's rows as well as its diagonal.
+
+amendment_2026-10-18_polarity_guard: >
+  Implementation defect, no change to any decision rule. The first transfer-matrix run
+  (runs/20261018-120656-transfer-matrix) stopped at its 22nd cell, FinanceBench-trained probe on
+  DROP, because the sealed-test polarity guard (an AUROC below 0.4 is treated as a flipped label
+  convention) fired. Under H3a's null, a frozen probe scoring below chance on another dataset is a
+  legitimate result, so the guard is switched off for matrix cells (check_polarity=False) and kept
+  for every confirmatory test. That stopped evaluation (AUROC 0.397) was computed but not logged,
+  because the guard fired before logging; the code now logs a stopped look before raising. The 21
+  cells completed before the stop are logged; the whole 30-cell matrix is re-run from scratch in a
+  new run, its cells logged again with a note saying so. The computation is deterministic, so
+  those 21 cells are expected to reproduce exactly; Holm is applied once, to the 30 cells of the
+  complete re-run.

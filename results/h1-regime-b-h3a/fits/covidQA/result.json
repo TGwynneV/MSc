@@ -1,0 +1,25 @@
+{
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\reader-halubench-covidQA\\88dfc5e8f53951dc",
+  "artifact_id": "88dfc5e8f53951dc79e724255a493f8a380df238dd19a8adc711a474fce5a0c9",
+  "final": "answer_mean/L13/C=0.1",
+  "chosen_per_run": {
+    "outer2": "answer_mean/L15/C=1",
+    "outer1": "answer_mean/L15/C=1",
+    "outer0": "answer_mean/L13/C=1",
+    "outer3": "answer_mean/L13/C=0.1",
+    "outer4": "answer_mean/L15/C=10",
+    "final": "answer_mean/L13/C=0.1"
+  },
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.984272,
+    "auroc_low": 0.9765828593402208,
+    "auroc_high": 0.9905797367487785,
+    "n_boot": 1000
+  },
+  "calibration": {
+    "a": 0.8181229990898188,
+    "b": 0.2883528177814307
+  },
+  "threshold": 0.5939252909006477
+}

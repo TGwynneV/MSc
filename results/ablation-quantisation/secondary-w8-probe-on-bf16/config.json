@@ -1,0 +1,14 @@
+{
+  "command": "probe test",
+  "artifact": "artifacts\\probes\\llama-3.1-8b-w8\\reader-ragtruth\\5e660dc32f47b7e0",
+  "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+  "dataset": "ragtruth",
+  "split": "test",
+  "subset": "QA",
+  "labels": "primary",
+  "allow_retest": true,
+  "note": "Quantisation ablation secondary (configs/preregistration/ablation_quantisation_h1a.yaml): the frozen w8 H1 probe on bf16 features, without refitting",
+  "keep_layers": 19,
+  "features_precision": "bf16",
+  "segment": "C:\\Users\\tomgw\\dev\\daimonion\\data\\features\\464246065754424e\\ragtruth-bf16-first19"
+}

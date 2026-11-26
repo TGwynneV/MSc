@@ -1,0 +1,259 @@
+# Pre-registration: H3c (self-mode cross-dataset transfer), "Test 2". Llama-3.1-8B answers HaluEval
+# QA itself; every detector trained on SQuAD 2.0 is applied FROZEN to those answers.
+# Must be committed BEFORE any HaluEval answer is generated; the git history of this file is the
+# evidence.
+# DRAFT 2026-10-18, awaiting the researcher's approval. Locked by the commit that adds it.
+hypothesis: >
+  Self-knowledge learned on one dataset transfers: a self-mode probe trained only on Llama-3.1-8B's
+  SQuAD 2.0 answers, then frozen, still detects that model's hallucinations in its answers to a
+  different dataset (HaluEval QA). Secondary question: on identical answers, does the frozen
+  self-probe transfer better or worse than frozen reader probes, the model's own output confidence,
+  and the Lynx-8B judge?
+
+disclosure:
+  data_seen: >
+    HaluEval QA's 10,000 knowledge passages and questions are the same as HaluBench's halueval
+    subset. That subset, with ChatGPT-written answers, was scored in H1 regime C (frozen RAGTruth
+    probe 0.742, Lynx 0.909) and in H3a. Its hallucinated answers carry a length artefact (length
+    alone: AUROC 0.970). It cannot arise here, because Llama writes every answer and the HaluBench
+    answers are not used.
+  not_yet_done: >
+    No Llama-3.1-8B answer to any HaluEval question has been generated, graded or seen. No
+    detector, baseline or Lynx run has scored any HaluEval self-mode answer.
+  change_from_h4: >
+    h4_self_mode.yaml listed a HaluEval QA replication (nested-CV outer estimates only) as
+    secondary. It was never run. This file supersedes it: the in-domain cross-validation below is
+    that replication, and the frozen transfer test is the new confirmatory design.
+  known_from_earlier_work: >
+    On SQuAD the self-probe matched output confidence within answerable questions (H4, +0.002), and
+    matched both reader probes while beating Lynx (H5). An exploratory, post hoc analysis
+    (results/h5-self-vs-external/exploratory-supported-yet-wrong/) found that many wrong answers are
+    verbatim passage spans, which Lynx tends to pass. It motivates the pre-specified span analysis
+    below.
+
+generator:
+  model: llama-3.1-8b (meta-llama/Llama-3.1-8B-Instruct @ 0e9e39f2), w8
+  template: self-answer-v1 (hash 073326a3461b2724), unchanged from H4
+  decoding: greedy, max_new_tokens 64, batch 16; answers keep their exact token ids
+
+data:
+  source: HaluEval QA (RUCAIBox/HaluEval @ b7253db, data/qa_data.json), 10,000 questions
+  content: >
+    A knowledge passage (median 52 words), a multi-hop question (HotpotQA) and one gold answer
+    (median 2 words). Every question is answerable, so the unanswerability shortcut that dominated
+    SQuAD (H4) is absent by construction.
+  split: none (HaluEval has no official split). Every labelled answer is in the test set.
+  groups: >
+    Knowledge passage (exact-text hash): 9,936 distinct passages for 10,000 questions, so the 64
+    repeated passages never straddle a fold or a bootstrap resample.
+  exclusions: >
+    Inputs over 4,096 tokens (excluded, never truncated; none expected, the longest passage is 256
+    words) and unlabelled answers (below).
+  overlap_check_before_running: >
+    SQuAD 2.0 and HotpotQA both draw on Wikipedia. Before generation, count HaluEval passages whose
+    sentences appear verbatim in any SQuAD paragraph used for training, and report the number.
+    Overlapping questions are kept, because their answers and labels are new; a sensitivity result
+    without them is reported if more than 1% of questions overlap.
+
+labels:
+  grader: >
+    daimonion.generation.grade exactly as in H4: the same rules, thresholds (token-F1 >= 0.5
+    correct, < 0.2 wrong) and normalisation (punctuation becomes a space). Nothing is tuned to
+    HaluEval.
+  outcomes: >
+    correct (0); hallucinated (1); abstained, borderline or empty (excluded and counted). There is
+    no "fabricated answer to an unanswerable question" outcome, since every question is answerable.
+  known_risk: >
+    With a single short gold answer, correct but differently worded answers (aliases, extra words,
+    digits vs number words, yes/no phrasing) may be graded wrong more often than on SQuAD, which
+    has several gold answers per question.
+  hand_check: >
+    100 answers, stratified by outcome: 40 correct, 40 hallucinated, 10 abstained, 10 borderline
+    (fewer if a group is smaller, the remainder going to correct and hallucinated). Each is shown
+    with its full passage and checked by the researcher. Answers and labels are seen; no detector
+    score exists at that point. It is done after labelling and BEFORE any detector is scored
+    against the labels. The verdicts and the rule's outcome are recorded in this file, as a dated
+    note, before any sealed evaluation.
+  hand_check_rule: >
+    For the correct and hallucinated groups (the labels every test uses), 3 or more errors out of
+    40 (above 5%) in either group means the labels are reported as noisy. There is no judge
+    fallback, because the Qwen judge failed its adoption test in H4. In that case the confirmatory
+    tests still run on the rule labels, and the following is reported: the error rate per group
+    with Wilson 95% intervals, the error patterns, and the expected direction of the bias. Label
+    noise pulls every detector's AUROC towards 0.5, which works against H3c-a. Abstained and
+    borderline verdicts are reported (the cost of excluding them) but do not trigger the rule.
+
+detectors:
+  frozen_from_squad: >
+    No detector is refitted, re-tuned or recalibrated on HaluEval.
+  S_self: H4 confirmatory self-probe, artifact 1ed0d3095ae408c0 (answer_mean / L15 / C = 0.01)
+  S_early: H4-early confirmatory probe, artifact 68f1d0b7cdeb7d43 (pre_answer / L17 / C = 0.01)
+  R_llama: >
+    H5 reader probe, Llama-3.1-8B reading the finished answer (w8, reader-evaluative-v1), artifact
+    fc574e65a25893f3 (final / L23 / C = 0.01)
+  R_qwen: H5 reader probe, Qwen2.5-7B (w8, reader-evaluative-v1), artifact 2699ced783e96950 (final / L22)
+  B_conf: >
+    Output-confidence baseline: logistic regression on the generator's answer-token statistics
+    (lp_mean, lp_min, entropy_mean, entropy_max), fitted on the H4 SQuAD training pool exactly as
+    in H4 (rule labels), frozen, then scored on HaluEval.
+  J_lynx: >
+    Lynx-8B (w8), model-card prompt verbatim, greedy, max_new_tokens 600; QUESTION = question,
+    DOCUMENT = knowledge passage, ANSWER = Llama's answer; score P(FAIL) as in H1 and H5. Zero-shot
+    on both datasets. Missing-score policy as in H5: FAIL = 1.0 and PASS = 0.0 where a verdict
+    parsed without a probability; unparseable answers are excluded from every detector's
+    comparison (paired), and the count is reported.
+  reader_examples: >
+    Each labelled answer becomes a reader-mode example (passage, question, Llama's answer, label)
+    with the same ids, groups and labels, so every detector scores identical items.
+
+in_domain_reference_secondary: >
+  S_ref: a self-probe selected and estimated by the full H4 procedure WITHIN HaluEval (nested
+  grouped CV, groups = passage; positions {pre_answer, answer_last, answer_mean} x all 32 layers;
+  C in {0.01, 0.1, 1, 10}; seed 0). Its outer out-of-fold scores give the in-domain estimate.
+  Fitted only after every sealed evaluation below; it plays no part in any confirmatory test.
+
+primary_tests:
+  population: all labelled HaluEval answers
+  inference: >
+    Grouped bootstrap (groups = knowledge passage), 5,000 resamples, seed 0; p-values are
+    resampled shares with the +1 correction (k + 1) / (n + 1)
+  family_A_transfer:
+    question: does the frozen self-mode signal transfer at all?
+    tests:
+      H3c-a: AUROC(S_self) on HaluEval > 0.5
+      H3c-early: AUROC(S_early) on HaluEval > 0.5
+    p_value: share of resampled AUROCs <= 0.5 (one-sided)
+    multiplicity: Holm across the two tests, family-wise alpha 0.05 (one-sided)
+    supported_if: rejected by Holm, test by test
+  family_B_comparison:
+    question: on identical answers, how does the frozen self-probe compare?
+    contrasts: [S_self - R_llama, S_self - R_qwen, S_self - B_conf, S_self - J_lynx]
+    statistic: difference in AUROC (paired grouped bootstrap)
+    p_value: two-sided, 2 x min(share <= 0, share >= 0), each share +1 corrected, capped at 1
+    multiplicity: Holm across the four contrasts, family-wise alpha 0.05 (two-sided)
+    reporting: >
+      For each contrast: the difference, its 95% interval and the Holm decision (self better,
+      other better, or no detectable difference). Non-directional: every outcome is a result.
+
+secondary_reported_not_tested:
+  - each detector's AUROC with 95% interval and AUPRC with prevalence
+  - >
+    transfer cost and retained share against the in-domain reference: AUROC(S_self) - AUROC(S_ref)
+    on identical answers (paired interval), and (AUROC(S_self) - 0.5) / (AUROC(S_ref) - 0.5); the
+    same for S_early against an in-domain pre_answer-only reference
+  - R_llama - R_qwen, S_early against every other detector, and the SQuAD-to-HaluEval change in each
+    detector's AUROC (SQuAD answerable-only figures from H4 and H5)
+  - >
+    the passage-span breakdown, pre-specified here with the definition of the H5 exploratory
+    analysis: the share of hallucinations that are verbatim passage spans; Lynx's FAIL rate for
+    correct, span and non-span hallucinated answers; each detector's AUROC for correct vs span and
+    correct vs non-span hallucinations
+  - label outcome counts and the hand-check error rates
+
+interpretation_fixed_in_advance:
+  - >
+    "Above chance" is a low bar (as in H3a). H3c-a holding with a small retained share means
+    partial transfer, and is reported as such.
+  - >
+    If S_self and R_llama do not differ, the vantage point (generating vs reading) makes no
+    detectable difference to transfer, since both read the same model. A difference in either
+    direction is evidence about whether self-knowledge generalises better or worse than reading.
+  - >
+    Neither the probes nor Lynx were trained on HaluEval, which removes H5's training asymmetry.
+    The construct difference remains: the labels record correctness, Lynx judges support. The
+    span analysis shows how much of any gap to Lynx comes from supported-but-wrong answers.
+  - >
+    HaluEval questions are multi-hop and all answerable, so this tests error detection on
+    answered questions only. That is the setting in which H4 found no advantage over output
+    confidence; a difference from B_conf here would bear on whether that H4 result generalises.
+
+sealed_test:
+  order: >
+    After the hand-check note is committed: S_self, then S_early, on the self-mode segment
+    (test-set id halueval:none:all:<fingerprint>; S_early is a pre-registered second artifact,
+    logged with allow_retest and a note naming this file). Then R_llama and R_qwen, each once, on
+    the reader-mode dataset (its own test-set id per reader fingerprint). Every evaluation is
+    logged. B_conf and J_lynx are not probes and are scored directly on the same items.
+  no_further_looks: >
+    No detector is evaluated on HaluEval before these sealed evaluations, and none is refitted
+    afterwards for a confirmatory claim.
+
+implementation_required_before_execution:
+  - HaluEval QA questions grouped by knowledge passage (adapter change; questions re-prepared)
+  - hand-check sampling with per-outcome quotas (40 / 40 / 10 / 10) from a split-none dataset
+  - >
+    compare-baseline able to fit the baseline on one dataset's training pool (SQuAD) and score
+    another dataset (HaluEval), for frozen transfer
+  - >
+    compare-detectors able to use the split-none test set, a baseline's scores as a detector, a
+    chance-level transfer family (family A) and two separate Holm families
+  - the SQuAD-HaluEval passage overlap count
+  - unit tests for each of the above, passing before the run
+
+compute_estimate: >
+  About 4.5-5 GPU hours: generation 25-30 min, grading about 1 min, self-mode extraction about
+  10 min, two reader extractions 10-15 min each, Lynx about 3 h (about 57 answers per minute),
+  sealed scoring and comparisons about 20 min, in-domain reference CV about 30 min (after the
+  sealed tests).
+
+correction_2026-10-18_passage_count: >
+  Factual correction, no change to any rule. The data section says the 64 repeated passages never
+  straddle a fold or a resample. Counted exactly while building the grouping: 63 passages are each
+  shared by two or three questions, 127 questions in all, and the remaining 9,873 passages serve one
+  question each (9,936 distinct passages). Grouping by passage is unchanged. Recorded before any
+  HaluEval answer was generated.
+
+overlap_check_result_2026-10-18: >
+  Run before any HaluEval answer was generated (runs/20261018-144046-overlap-halueval-squad_v2;
+  daimonion data overlap). None of the 10,000 HaluEval passages shares a sentence of 8 or more words,
+  verbatim after lower-casing and collapsing whitespace, with any of the 3,248 SQuAD 2.0 training
+  paragraphs (17,128 HaluEval sentences checked). The check itself was verified on SQuAD against
+  itself (500 of 500 sampled passages matched). 0% is below the 1% threshold, so no sensitivity
+  result without overlapping questions is needed.
+
+hand_check_result_2026-10-20: >
+  Recorded BEFORE any detector, baseline or Lynx output was scored against the HaluEval labels. The
+  researcher checked the 100 pre-registered answers (40 correct, 40 hallucinated, 10 abstained, 10
+  borderline). Correct: 0 of 40 disagreements (Wilson 95% 0 to 8.8%). Abstained: 0 of 10 (0 to
+  27.8%). Hallucinated: 12 of 40 disagreements (30%, Wilson 18.1% to 45.4%); 11 were judged correct
+  and 1 borderline. The rule is therefore TRIGGERED for the hallucinated group: the labels are
+  reported as noisy. Error patterns, all on correct answers the grader marked wrong: a country name
+  for a demonym gold answer (4, e.g. "United States" for "American"); digits or ordinals for number
+  words (2, "2" for "two", "6th" for "sixth"); plural or inflected forms (3, e.g. "Musicians" for
+  "musician"); and paraphrase (2, "monarchs" for "King", "10 Downing Street" for "United
+  Kingdom"). Borderline (not a label): 5 correct, 1 hallucinated, 4 undecided. As pre-registered,
+  there is no judge fallback and the confirmatory tests run on the rule labels. The expected bias:
+  roughly a quarter of rule-"hallucinated" labels are correct answers, which pulls every detector's
+  AUROC towards 0.5 and works against H3c-a and H3c-early. In family B the noise is shared by every
+  detector on identical items, but it can still attenuate differences.
+
+exploratory_corrected_labels_2026-10-20:
+  status: >
+    EXPLORATORY, specified 2026-10-20 after the hand check and BEFORE any detector, baseline or Lynx
+    output was scored against the HaluEval labels. Its rules were derived from the hand check's
+    errors, so it is post hoc by construction and cannot be validated on those rows. It is reported
+    beside the confirmatory results and never replaces them; no Holm-corrected claim is made from it.
+  rules: >
+    daimonion.generation.lenient, committed with this note. After the grader's normalisation,
+    number words and digits are mapped to one form (cardinals and ordinals 0-20, the tens,
+    "hundred", "6th" = "6"), nationalities and their countries from a fixed list are mapped to one
+    key ("American" = "United States" = "USA"), and plurals are reduced to the singular. The
+    thresholds (token-F1 >= 0.5 correct, < 0.2 wrong), the abstention test and the exact-match and
+    containment rules are unchanged. Paraphrase ("monarchs" for "King") is not fixed.
+  scope: >
+    Only answers the rules graded "hallucinated" or "borderline" can change; every rule makes
+    matching more lenient, so correct and abstained answers keep their outcome. The items are the
+    8,457 answers labelled by the rules, the items every detector scores. A rule-labelled answer
+    that becomes borderline is dropped; a rule-borderline answer is not added even if it gains a
+    label, because no reader features or Lynx output exist for it.
+  analysis: >
+    The saved scores of every detector from the confirmatory run, unchanged (no new sealed
+    evaluation, no refit), re-scored against the corrected labels. The family A and family B
+    statistics are computed exactly as in the confirmatory analysis, and are reported side by side
+    with it, stating for each whether the conclusion is the same. The in-domain reference is not
+    refitted on corrected labels.
+  also_reported: >
+    the number of labels changed, by direction; and, descriptively, the agreement of the corrected
+    labels with the researcher's verdicts on the 40 hand-checked rule-hallucinated answers (circular,
+    since the rules were derived from them).
+

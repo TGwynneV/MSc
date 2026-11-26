@@ -1,0 +1,29 @@
+{
+  "command": "probe fit",
+  "model": "llama-3.1-8b",
+  "dataset": "squad_v2",
+  "precision": "w8",
+  "mode": "self",
+  "limit": null,
+  "labels": "primary",
+  "protocol": {
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "stage_a_C": 0.1,
+    "solver": "lbfgs-float32",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "top_k": 3,
+    "seed": 0,
+    "positions": [
+      "pre_answer"
+    ],
+    "layers": null
+  },
+  "segment": "C:\\Users\\tomgw\\dev\\daimonion\\data\\features\\e507e98e6c823f22\\squad_v2-self-w8",
+  "n_pool": 19264
+}

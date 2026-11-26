@@ -1,0 +1,17 @@
+{
+  "test_set_id": "halubench:test:halueval:2684ca4468b02994",
+  "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+  "n": 10000,
+  "prevalence": 0.501,
+  "auroc": 0.7422375689502758,
+  "auroc_low": 0.7323589596348854,
+  "auroc_high": 0.751965734420925,
+  "auprc": 0.6974317442772102,
+  "brier": 0.22189585752103977,
+  "ece": 0.11318907832851513,
+  "threshold": 0.4427703182568451,
+  "tpr": 0.8163672654690619,
+  "fpr": 0.4537074148296593,
+  "precision": 0.6436890147938307,
+  "retest": false
+}

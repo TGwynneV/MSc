@@ -1,0 +1,30 @@
+{
+  "command": "probe transfer-matrix",
+  "probes": {
+    "RAGTruth": "artifacts/probes/llama-3.1-8b-w8/reader-ragtruth/5e660dc32f47b7e0",
+    "DROP": "artifacts/probes/llama-3.1-8b-w8/reader-halubench-DROP/5ce1efda76dbe628",
+    "covidQA": "artifacts/probes/llama-3.1-8b-w8/reader-halubench-covidQA/88dfc5e8f53951dc",
+    "pubmedQA": "artifacts/probes/llama-3.1-8b-w8/reader-halubench-pubmedQA/f22c0a0eb858f712",
+    "FinanceBench": "artifacts/probes/llama-3.1-8b-w8/reader-halubench-FinanceBench/44fb120dfb329463",
+    "HaluEval": "artifacts/probes/llama-3.1-8b-w8/reader-halubench-halueval/36ef7fc6bd4211d7"
+  },
+  "tests": {
+    "RAGTruth": "ragtruth:test",
+    "DROP": "halubench:test:DROP",
+    "covidQA": "halubench:test:covidQA",
+    "pubmedQA": "halubench:test:pubmedQA",
+    "FinanceBench": "halubench:test:FinanceBench",
+    "HaluEval": "halubench:test:halueval"
+  },
+  "in_domain": {
+    "RAGTruth": 0.8790534050345462,
+    "DROP": 0.96888,
+    "covidQA": 0.984272,
+    "pubmedQA": 0.91746,
+    "FinanceBench": 0.722184,
+    "HaluEval": 0.9984412337649351
+  },
+  "note": "H3a transfer matrix cell (configs/preregistration/h1b_h3a_in_domain_and_transfer.yaml)",
+  "family_alpha": 0.05,
+  "n_boot": 5000
+}

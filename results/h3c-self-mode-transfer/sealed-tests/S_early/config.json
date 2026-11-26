@@ -1,0 +1,11 @@
+{
+  "command": "probe test",
+  "artifact": "artifacts\\probes\\llama-3.1-8b-w8\\self-squad_v2-pre_answer\\68f1d0b7cdeb7d43",
+  "artifact_id": "68f1d0b7cdeb7d434294ebaf28ff1c809d01f23cdf2a663c7d0a1221ebeb60ad",
+  "dataset": "halueval",
+  "split": "none",
+  "subset": null,
+  "labels": "primary",
+  "allow_retest": true,
+  "note": "H3c sealed evaluation (configs/preregistration/h3c_self_mode_transfer_halueval.yaml): S_early, pre-registered second artifact"
+}

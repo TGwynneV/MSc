@@ -1,0 +1,91 @@
+{
+  "family": {
+    "family_alpha": 0.05,
+    "tests": {
+      "FinanceBench": {
+        "difference": -0.1988660000000001,
+        "two_sided_95": [
+          -0.24389236001860412,
+          -0.15473899764418358
+        ],
+        "p_non_inferior": 1.0,
+        "p_holm": 1.0,
+        "non_inferior": false
+      },
+      "HaluEval": {
+        "difference": -0.1665379261517046,
+        "two_sided_95": [
+          -0.17618584697760767,
+          -0.15667919080055795
+        ],
+        "p_non_inferior": 1.0,
+        "p_holm": 1.0,
+        "non_inferior": false
+      }
+    }
+  },
+  "per_test_set": {
+    "FinanceBench": {
+      "n": 1000,
+      "prevalence": 0.5,
+      "probe_auroc": 0.551908,
+      "probe_auroc_ci": [
+        0.5165758165546376,
+        0.5871641743264828
+      ],
+      "judge_auroc": 0.750774,
+      "judge_auroc_ci": [
+        0.7206138324553298,
+        0.7808723384389001
+      ],
+      "non_inferiority": {
+        "delta": 0.05,
+        "difference": -0.1988660000000001,
+        "one_sided_lower_95": -0.23700581255704467,
+        "two_sided_95": [
+          -0.24389236001860412,
+          -0.15473899764418358
+        ],
+        "non_inferior": false,
+        "p_value": 1.0
+      },
+      "judge_hard_label": {
+        "tpr": 0.732,
+        "fpr": 0.302
+      },
+      "probe_tpr_at_judge_fpr": 0.354,
+      "n_boot": 5000
+    },
+    "HaluEval": {
+      "n": 10000,
+      "prevalence": 0.501,
+      "probe_auroc": 0.7422375689502758,
+      "probe_auroc_ci": [
+        0.7323589596348854,
+        0.751965734420925
+      ],
+      "judge_auroc": 0.9087754951019804,
+      "judge_auroc_ci": [
+        0.902568027850587,
+        0.9147590659874704
+      ],
+      "non_inferiority": {
+        "delta": 0.05,
+        "difference": -0.1665379261517046,
+        "one_sided_lower_95": -0.17489028596707673,
+        "two_sided_95": [
+          -0.17618584697760767,
+          -0.15667919080055795
+        ],
+        "non_inferior": false,
+        "p_value": 1.0
+      },
+      "judge_hard_label": {
+        "tpr": 0.8287425149700599,
+        "fpr": 0.11803607214428857
+      },
+      "probe_tpr_at_judge_fpr": 0.3321357285429142,
+      "n_boot": 5000
+    }
+  }
+}

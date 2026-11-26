@@ -1,0 +1,35 @@
+{
+  "all": {
+    "n": 11630,
+    "prevalence": 0.2042,
+    "auprc": {
+      "S_self": 0.7628,
+      "S_early": 0.5971,
+      "R_llama": 0.7589,
+      "R_qwen": 0.8011,
+      "J_lynx": 0.3764
+    }
+  },
+  "answerable=True": {
+    "n": 5685,
+    "prevalence": 0.0287,
+    "auprc": {
+      "S_self": 0.2431,
+      "S_early": 0.0887,
+      "R_llama": 0.1544,
+      "R_qwen": 0.1812,
+      "J_lynx": 0.0553
+    }
+  },
+  "answerable=False": {
+    "n": 5945,
+    "prevalence": 0.3721,
+    "auprc": {
+      "S_self": 0.9908,
+      "S_early": 0.7821,
+      "R_llama": 0.9831,
+      "R_qwen": 0.9912,
+      "J_lynx": 0.5261
+    }
+  }
+}

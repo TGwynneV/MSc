@@ -1,0 +1,33 @@
+{
+  "n": 31926,
+  "outcomes": {
+    "hallucinated": 4877,
+    "correct": 26017,
+    "abstained": 667,
+    "borderline": 365
+  },
+  "by_split_answerable_outcome": {
+    "test": {
+      "False/hallucinated": 2212,
+      "True/abstained": 181,
+      "False/correct": 3733,
+      "True/correct": 5522,
+      "True/hallucinated": 163,
+      "True/borderline": 62
+    },
+    "train": {
+      "True/correct": 13287,
+      "False/hallucinated": 1742,
+      "False/correct": 3475,
+      "True/borderline": 303,
+      "True/abstained": 486,
+      "True/hallucinated": 760
+    }
+  },
+  "labelled_prevalence": 0.15786236809736517,
+  "not_stopped": 25,
+  "thresholds": {
+    "f1_correct": 0.5,
+    "f1_wrong": 0.2
+  }
+}

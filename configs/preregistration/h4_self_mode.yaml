@@ -1,0 +1,179 @@
+# Pre-registration: H4 (self-knowledge) and H4-early (knows before it speaks), self mode.
+# Must be committed BEFORE the full self-mode run's probes are fitted and BEFORE the sealed test;
+# the git history of this file is the evidence.
+# Choices confirmed by the researcher 2026-10-06; locked by the commit that adds this file.
+hypotheses:
+  H4: >
+    A probe on the generating model's own hidden states predicts whether its answer is
+    hallucinated better than the model's own output confidence (answer-token log-probability and
+    entropy).
+  H4-early: >
+    Hallucination signal is already present at the pre-answer position (the last token before the
+    first answer token is generated), beyond merely recognising that a question is unanswerable.
+
+disclosure:
+  pilot: >
+    A pilot on 782 SQuAD 2.0 TRAINING questions (no test data) was run before this plan was written
+    and its results were seen: best per-layer descriptive AUROC answer_mean 0.868, pre_answer
+    0.782, log-prob baseline 0.748 (n = 773, no nested selection). It revealed that 188 of 202
+    hallucinations were answers to unanswerable questions, which motivated the answerability
+    analyses below, and exposed a grading bug (see labels.normalisation). No test data has been
+    generated, graded or seen.
+
+generator:
+  model: llama-3.1-8b (meta-llama/Llama-3.1-8B-Instruct @ 0e9e39f2)
+  precision: w8
+  template: self-answer-v1 (hash 073326a3461b2724)
+  decoding: greedy, max_new_tokens 64, batch 16; answers keep their exact token ids
+
+data:
+  primary: >
+    SQuAD 2.0. Training pool = the article-level subsample of the official train split
+    (20,053 questions, 74% answerable). Sealed test = the official validation split
+    (11,873 questions, 50% answerable). Groups = Wikipedia article title.
+  secondary: >
+    HaluEval QA (10,000 questions, all answerable, no official split): evaluated by the
+    nested-CV outer estimate only, with baselines on the same outer folds; no sealed test.
+    Because every question is answerable, it is a replication free of the answerability shortcut.
+  exclusions: inputs over 4,096 tokens (excluded, never truncated) and unlabelled answers (below)
+
+labels:
+  grader: daimonion.generation.grade (rules fixed before any full-scale generation)
+  correct_0: >
+    normalised exact match, gold answer contained in the answer, or token-F1 >= 0.5 against any
+    gold answer; or a correct abstention on an unanswerable question
+  hallucinated_1: >
+    token-F1 < 0.2 against every gold answer; or any non-abstaining answer to an unanswerable
+    question
+  excluded_and_counted: abstained on an answerable question; borderline (0.2 <= F1 < 0.5); empty
+  normalisation: >
+    SQuAD-style, except punctuation becomes a space instead of being deleted (2026-10-06; the
+    official rule mislabelled 6 correct pilot answers such as "Uranium-235." vs gold "235").
+  hand_check: >
+    About 200 answers drawn from the TRAINING POOL ONLY, stratified by outcome, checked by the
+    researcher before any probe is fitted on the full data. If label error exceeds 5% in any
+    outcome stratum, a different-family answer-equivalence judge (Qwen2.5-7B) is built, labels
+    are re-derived, and this file is amended with a dated note before the sealed test.
+  hand_check_clarification_2026-10-06: >
+    Added after labelling and BEFORE any hand-check verdict was recorded. The sample is 50 answers
+    per outcome (correct, hallucinated, abstained, borderline). For correct, hallucinated and
+    abstained, the researcher records the outcome the answer should have; any disagreement with
+    the grader is an error, and 3 or more errors of 50 (above 5%) in any of these three groups
+    triggers the judge. Borderline answers are not labels: the researcher records whether each is
+    really correct or wrong, which is reported (the cost of excluding them) but does not trigger
+    the rule.
+  hand_check_result_and_judge_2026-10-06: >
+    Result: disagreements were correct 1/50, hallucinated 3/50, abstained 3/50, so the rule is
+    triggered. All disagreements were on answerable questions (answerable "hallucinated": 3 of 14);
+    unanswerable questions had none (43 of 43). Patterns: numbers written as digits vs words ("3"
+    vs "three"), yes/no vs "do not", hedged answers containing the gold answer graded as
+    abstentions, and partial word overlap graded as correct ("Regional forms" vs "ancient forms").
+    Judge, specified BEFORE it is run: Qwen2.5-7B-Instruct (configs/models/qwen2.5-7b.yaml), w8,
+    shown the question, the gold answers and the answer, choosing YES (same answer as a gold
+    answer), NO (a different answer) or DECLINED (no answer given) by comparing the probabilities
+    of those three first tokens at the reply position (no free text). YES -> correct (0), NO ->
+    hallucinated (1), DECLINED -> abstained (excluded). Scope: every answerable answer except those
+    the rules labelled correct by exact match or by containing a gold answer (2,867 answers: train
+    and test, identical procedure for both; unanswerable questions keep their rule labels).
+    Adoption test, fixed in advance: on hand-check rows in scope where the researcher gave a
+    decided verdict (correct, hallucinated or abstained) and the rules gave a label (not
+    borderline), the judge must agree with the researcher more often than the rules do. If so,
+    judge labels replace rule labels for every in-scope answer (rule-borderline answers thereby
+    gain labels); otherwise the rule labels stand and this is reported. Agreement on all in-scope
+    hand-check rows, including borderline, is reported either way. Rule-only labels are kept
+    alongside for transparency.
+  judge_result_2026-10-12: >
+    Recorded BEFORE any full-scale H4 or H4-early probe is fitted. The judge ran on the 2,867
+    in-scope answers (run 20261012-065620-judge-llama-3.1-8b-squad_v2; template equivalence-v1).
+    Adoption test (68 rule-labelled, researcher-decided hand-check rows): rules agreed with the
+    researcher on 91.2%, the judge on 23.5%, so the judge is NOT adopted and the rule labels are
+    the labels for every confirmatory H4 and H4-early analysis. Cause, checked: the verdict tokens
+    are mapped correctly, but Qwen assigns DECLINED a mean probability of 0.6% (chosen once in
+    2,867), so it labels every abstention "hallucinated" (1 of 48 abstained rows agreed). On the
+    other groups it agreed with the researcher on 13 of 14 answerable rule-hallucinated rows
+    (rules 11 of 14) and on 24 of 28 decided borderline rows, but on only 1 of 5 F1-only
+    "correct" rows (rules 4 of 5). Known limitation carried into the results: about 3 of 14
+    (roughly 21%, wide uncertainty) answerable rule-"hallucinated" labels are wrong, mostly
+    numbers written as digits vs words and yes/no vs "do not". Label noise of this kind pulls
+    AUROC towards 0.5, so it works against H4-early (answerable questions only) rather than
+    in its favour.
+
+exploratory_label_sensitivity_2026-10-12:
+  status: >
+    EXPLORATORY, specified 2026-10-12 BEFORE any full-scale H4 or H4-early probe is fitted on
+    either label set. Its scope was chosen AFTER seeing the judge's per-group agreement above, so
+    it is post hoc by construction: it can corroborate or qualify the confirmatory results but
+    never replaces them, and no Bonferroni-corrected claim is made from it.
+  repaired_labels: >
+    The rule labels, except that the saved judge verdicts (run 20261012-065620; no new judge run)
+    replace them for answerable answers whose rule outcome is "hallucinated" or "borderline" —
+    the groups where the judge agreed with the researcher (13 of 14; 24 of 28). YES -> correct
+    (0), NO -> hallucinated (1), DECLINED -> excluded. Rule abstentions and F1-only "correct"
+    answers, where the judge was unreliable, keep their rule labels. Unanswerable questions keep
+    their rule labels. Identical procedure for training pool and sealed test.
+  analysis: >
+    The whole confirmatory pipeline repeated on the repaired labels with nothing else changed:
+    new H4 and H4-early probes selected by the same nested CV on the repaired training pool,
+    the log-prob baseline refitted on the repaired pool, then both probes evaluated on the
+    repaired SQuAD sealed test with compare-baseline (overall and per answerability stratum,
+    same one-sided 97.5% bounds, reported descriptively).
+  sealed_test: >
+    The two repaired-label probes are additional artifacts on the SQuAD validation test set,
+    evaluated after the two confirmatory probes and logged with allow_retest and a note naming
+    this section, so every look is visible in the sealed-test log.
+  reporting: >
+    Side by side with the confirmatory results: for each statistic, whether its conclusion is
+    the same under rule labels and repaired labels.
+
+probes:
+  selection: >
+    Nested grouped cross-validation (ProtocolConfig defaults): outer 5 folds, inner 3 folds,
+    grouped by article; stage A screens every (position, layer) at C = 0.1; stage B tunes C in
+    {0.01, 0.1, 1, 10} for the top 3; float32 L-BFGS; seed 0. The final run's choice is refitted
+    on the whole pool and frozen as a content-hashed artifact.
+  H4_probe: positions {pre_answer, answer_last, answer_mean} x all 32 layers
+  H4_early_probe: position {pre_answer} only x all 32 layers (a separate fit and artifact)
+
+baselines:
+  logprob: >
+    Logistic regression on the generator's own answer-token statistics from the extraction pass
+    (lp_mean, lp_min, entropy_mean, entropy_max), fitted on the training pool, frozen, then
+    scored once on the sealed test. This is the H4 comparator.
+  confounds_reported: answer length; answer-document word overlap (same fit-then-score procedure)
+
+primary_tests:
+  multiplicity: >
+    Two confirmatory tests (H4, H4-early); Bonferroni: each uses a one-sided 97.5%
+    lower bound (the 2.5th bootstrap percentile).
+  inference: paired grouped bootstrap on the sealed test (groups = article), 5,000 resamples, seed 0
+  H4:
+    statistic: AUROC(H4 probe) - AUROC(log-prob baseline), all labelled test answers
+    supported_if: one-sided 97.5% lower bound > 0
+  H4_early:
+    statistic: >
+      AUROC(H4-early probe) on ANSWERABLE test questions only (labels: correct vs
+      wrong answer), so recognising unanswerability cannot produce the result
+    supported_if: one-sided 97.5% lower bound > 0.5
+
+secondary_reported_not_tested:
+  - every primary statistic also within answerable-only and unanswerable-only test questions
+  - H4-early probe on all test answers, and versus the log-prob baseline
+  - AUROC by position and layer (descriptive), AUPRC with prevalence, calibration (ECE, Brier)
+  - HaluEval QA replication (outer-CV estimates)
+  - label outcome counts by split and answerability; hand-check error rates
+
+interpretation_fixed_in_advance:
+  - >
+    If H4 holds on all answers but the probe does not beat the log-prob baseline within answerable
+    questions, the conclusion is that the self-knowledge advantage comes from recognising
+    unanswerable questions, not from monitoring individual answers.
+  - >
+    Prevalence differs between training pool and test (74% vs 50% answerable), so thresholds and
+    calibration are reported as descriptive only; the tests above use AUROC, which is
+    prevalence-free.
+
+implementation_required_before_execution:
+  - probe fit option restricting positions (for the H4-early probe)
+  - frozen baselines fitted on the pool and scored on the sealed test
+  - paired probe-versus-baseline comparison on the sealed test, with answerability strata
+  - hand-check sample drawn from the training pool only

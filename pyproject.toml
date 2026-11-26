@@ -1,0 +1,101 @@
+[project]
+name = "daimonion"
+version = "0.1.0"
+description = "Dual-mode hidden state probe for LLM faithfulness hallucination."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Thomas Gwynne" }]
+dependencies = [
+    "transformers>=4.56",
+    "accelerate>=1.10",
+    "huggingface-hub>=0.35",
+    "safetensors>=0.6",
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "pyarrow>=21",
+    "scikit-learn>=1.7",
+    "scipy>=1.16",
+    "pydantic>=2.11",
+    "pyyaml>=6.0",
+    "typer>=0.17",
+    "rich>=14",
+    "httpx>=0.28",
+    "nvidia-ml-py>=13",
+    "matplotlib>=3.10",
+    "torch>=2.9",
+    "bitsandbytes>=0.48",
+]
+
+[project.scripts]
+daimonion = "daimonion.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "hypothesis>=6.140",
+    "ruff>=0.13",
+    "mypy>=1.18",
+    "pre-commit>=4.3",
+    "pandas-stubs>=2.2",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/daimonion"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+# Development machine: NVIDIA RTX 5080 Liquid Cooled baby
+# PyTorch build always selected by OS and GPU driver, so `uv run` will capture.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PT", "NPY", "PERF"]
+
+[tool.ruff.lint.pep8-naming]
+ignore-names = ["X", "X_*", "Xs", "C", "*_C"] # ML notations: feature matrices (X) & inverse regularisation strength (C).
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+untyped_calls_exclude = ["transformers", "bitsandbytes", "torch", "accelerate"]
+
+[[tool.mypy.overrides]]
+module = ["transformers.*", "accelerate.*", "bitsandbytes.*", "sklearn.*", "scipy.*", "pynvml.*", "safetensors.*", "pyarrow.*", "huggingface_hub.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not gpu and not slow'"
+markers = [
+    "unit: fast, isolated tests",
+    "integration: multi-component tests on tiny models (CPU)",
+    "gpu: requires a CUDA GPU (run locally with -m gpu)",
+    "slow: long-running tests",
+]

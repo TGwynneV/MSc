@@ -1,0 +1,188 @@
+# Pre-registration: H2 (cost). Probes vs the Lynx-8B judge on the same hardware and inputs.
+# Must be committed BEFORE any benchmark measurement is taken; the git history of this file is the
+# evidence.
+# Drafted 2026-10-20; approved by the researcher 2026-10-20; locked by the commit that adds it.
+hypothesis: >
+  Detecting a hallucination with a hidden-state probe is cheaper than judging the same answer with
+  Lynx-8B, in latency and in energy per answer, on the same GPU, at the same precision, on the same
+  inputs. The study estimates by how much: the cost ratio and its interval are the headline result.
+
+why_an_estimate_not_a_threshold: >
+  No accepted threshold exists for "substantially cheaper", and a fixed cut-off (an earlier draft
+  of this file used one tenth, by convention) would be arbitrary. Where no natural threshold exists,
+  reporting an estimate with its interval is the recommended practice (Cumming, 2014). The
+  confirmatory test therefore makes only the minimal directional claim that could fail (the probe
+  is cheaper at all), and the size of the saving is reported as an estimate with its 95% interval.
+  Whether that size is "substantial" is argued in the discussion from the measured number. The
+  change from the earlier draft was made before any measurement existed.
+
+disclosure: >
+  No benchmark has been run. Rough orders of magnitude are known from earlier work:
+  - Lynx judged about 57 to 76 answers a minute in batched overnight runs, generating 175 tokens on
+    average on RAGTruth test.
+  - Llama-3.1-8B generated about 332 tokens/s at batch 32 (diagnostics).
+  - Feature extraction for 17,790 RAGTruth items and the H1 probe fit took hours, not days.
+  No per-answer latency, energy or memory figure has been measured for any arm.
+
+hardware_and_software: >
+  One NVIDIA RTX 5080 (16 GB), Windows 11, the pinned environment of this repository (PyTorch 2.14
+  with CUDA 13.0, Transformers 5.17). Every model at w8, the precision of every reported result.
+  Recorded per run: driver, GPU clocks, temperature and power, sampled every 100 ms through NVML.
+  Nothing else runs on the GPU during measurement.
+
+arms:
+  E_exogenous_probe: >
+    Llama-3.1-8B (w8) reads the item with reader-evaluative-v1; the frozen H1 probe
+    (5e660dc32f47b7e0, final / L19) scores the hidden state. Primary: a full forward pass through
+    all 32 layers (conservative). Secondary: the pass stopped after layer 19, the last layer the
+    probe needs.
+  J_lynx: >
+    Lynx-8B (w8) judges the same item exactly as in H1: model-card prompt, greedy, at most 600 new
+    tokens, stopping at end of sequence, P(FAIL) read at the verdict step, then parsed.
+  N_endogenous_overhead: >
+    Llama-3.1-8B (w8) answers a SQuAD question (self-answer-v1, greedy, at most 64 new tokens)
+    twice: once plainly, and once with the frozen H4 probe (1ed0d3095ae408c0, answer_mean / L15)
+    attached by a forward hook that averages the layer-15 states over the answer tokens and
+    applies the probe. The arm's cost is the difference: what probing adds to generation the user
+    would run anyway.
+  J_lynx_on_endogenous_answers: >
+    Lynx judging those same generated SQuAD answers, the comparator for N.
+
+items:
+  E_and_J: >
+    300 items from RAGTruth test QA (the H1-A sealed test set, 900 items; no labels are used),
+    drawn with seed 0, stratified into prompt-length tertiles.
+  N_and_its_Lynx: 300 SQuAD 2.0 validation questions, seed 0, stratified by answerability.
+  warm_up: >
+    20 further items per arm, from outside the measured sample, run before each measured block and
+    discarded.
+
+measurement:
+  latency: >
+    Per item at batch 1: wall-clock time from the text input to the score, including tokenisation,
+    the model, the probe or the parsing, with CUDA synchronised before the clock is read. Model
+    loading is excluded.
+  throughput: >
+    Items per second at batch sizes {1, 4, 8, 16, 32} (fewer if memory runs out), with the same
+    token-budget batching as the study; each arm's best batch size is reported.
+  energy: >
+    Per item: the GPU's total-energy counter (NVML) over the measured block, minus idle power x the
+    block's duration, divided by the items. Idle power is measured for 30 s before each block. Every
+    block lasts at least 10 s.
+  memory: torch.cuda peak allocated memory per arm, at batch 1 and at the best batch size.
+  repeats_and_order: >
+    5 repeats per arm. Llama and Lynx cannot share the 16 GB GPU at w8, so E and J run in blocks,
+    one model loaded at a time, in the order E J J E E J J E E J. This balances any drift from
+    temperature and clocks. N runs its plain and probed generations alternately, item by item,
+    within one loaded model.
+
+primary_tests:
+  ratio: the cost of the probe arm divided by Lynx's cost on the same items
+  H2_exogenous: >
+    E vs J. Latency: the ratio of median batch-1 latencies, with its one-sided 97.5% upper bound
+    from a bootstrap over items (5,000 resamples, seed 0; Bonferroni across the two tests). Energy:
+    per-item energy at each arm's best batch size, with the ratio computed per repeat; the largest
+    of the 5 ratios is the bound.
+  H2_endogenous: >
+    N vs J_lynx_on_endogenous_answers, with the same two metrics and bounds. The cost of N is the
+    probed generation minus the plain generation.
+  supported_if: >
+    For each test, both the latency upper bound and the energy bound are below 1: the probe is
+    cheaper on both measures. Each test is reported separately; H2 as a whole is supported if both
+    tests are.
+
+headline_estimates:
+  ratios: >
+    For each probe arm against Lynx: the latency ratio (median batch-1 latencies) with its two-sided
+    95% bootstrap interval over items; the energy ratio as the mean over the 5 repeats with their
+    range; and the same ratios for throughput at each arm's best batch size. Reported as
+    percentages of Lynx's cost.
+  endogenous_share_of_generation: >
+    The cost the endogenous probe adds, as a percentage of the plain generation of the same answers,
+    for latency (95% bootstrap interval over items) and energy (mean and range over repeats). This
+    second reference point needs no threshold: it says what monitoring adds to producing the answer.
+  interpretation_fixed_in_advance: >
+    No cut-off decides "substantial". The estimates are reported as measured, together with the
+    hardware, and interpreted in the discussion against the two reference points above: Lynx's
+    cost, and the cost of generating the answer.
+
+secondary_reported_not_tested:
+  - p50 and p95 latency per arm, batch 1
+  - throughput at every batch size, and the best per arm
+  - peak memory per arm
+  - E with the forward pass stopped after layer 19
+  - the endogenous overhead as a percentage of plain generation time
+  - latency against prompt length, per arm
+  - GPU clock, temperature and power summaries per block
+  - >
+    one-off costs from existing run records: feature extraction and probe fitting time for the H1
+    probe. Lynx's training cost is not ours to measure and is not estimated.
+
+caveats_fixed_in_advance:
+  - >
+    One consumer GPU. Absolute timings are hardware-specific; the ratios between arms on the same
+    hardware are the transferable result.
+  - >
+    Lynx runs at w8, not its native bf16, because bf16 does not fit 16 GB. Every arm uses w8, so
+    the comparison is like for like. w8 dequantisation slows every arm, generation most.
+  - >
+    Lynx's cost depends on how long its reasoning runs, which varies by item. The measured items
+    are the study's own test items, so this is the cost the study would pay.
+  - The probe arms assume the model is already in use; the cost of loading or hosting it is not counted.
+
+implementation_required_before_execution:
+  - >
+    a benchmark module and command (daimonion bench): the three arms, warm-up, timing, batching,
+    the NVML sampler, idle-power measurement, the block order, and per-item and per-block records
+  - the forward hook for N, with a test that its score equals the probe's score on re-read features
+  - the analysis (ratios, bootstrap bounds, the decision) as a separate command reading the records
+  - unit tests on a tiny model on the CPU for everything that does not need the GPU
+
+references:
+  - Cumming, G. (2014) The new statistics: why and how. Psychological Science, 25(1), 7-29.
+
+amendment_2026-10-20_before_measurement: >
+  Recorded before any benchmark measurement used in H2. No rule for the decision changes.
+  (1) Smoke run, disclosed: runs/20261020-204237-bench-both ran the code end to end on 6 items
+  per pair, one repeat, batch sizes 1 and 4. Another workload was using the GPU at the time, and
+  its numbers are not used. It showed that Lynx at batch 1 is far slower than estimated, and that
+  the w8 scheme, which expands int8 weights to bf16 every time a layer runs, charges that cost on
+  every one of Lynx's decoding steps but only once for a probe.
+  (2) Faster int8 path, tried and not adopted: PyTorch's built-in int8 routine
+  (torch._weight_int8pack_mm), which multiplies the same int8 weights without expanding them, was
+  tried on warm-up items only. Lynx with it had not finished a handful of items after about 30
+  minutes, against about 3 minutes expected with the study's path, so it is far slower here. Every
+  arm therefore keeps the study's w8 path. The bias this leaves against Lynx is reported, and is
+  sized by Lynx's measured seconds per generated token (secondary).
+  (3) Added secondary: energy per item without the idle subtraction (gross), reported beside the
+  net figures, because measured idle power stays above the GPU's true idle level after work.
+  (4) Contamination: each block records any other process computing on the GPU when it began. An
+  arm block with another process recorded is discarded and measured again before the analysis.
+  (5) Interruptions: each finished arm block is saved at once. A block interrupted part-way is
+  discarded and measured again in full; finished blocks are kept (bench run --resume).
+  (6) The 10 s minimum per block is implemented by repeating a throughput pass over the same
+  items until the block lasts at least 10 s; per-item figures divide by the items processed.
+  The design is otherwise unchanged: 300 items per pair, 5 repeats, order E J J E E J J E E J.
+
+correction_2026-10-20_contamination_rule: >
+  Recorded before any benchmark measurement used in H2. It replaces rule (4) of the amendment
+  above. On Windows, NVML lists every desktop application as a GPU compute process (26 with
+  nothing else running), so a process-based rule would flag every block. The first launch
+  (runs/20261020-214517-bench-both) was stopped a few minutes in, before any block finished, when
+  this was found; it holds no data. The replacement uses GPU utilisation, sampled every 100 ms.
+  With only the desktop running, utilisation averaged 3.8% (peak 11%) over 30 s, measured on
+  2026-10-20. If the mean utilisation in a block's 30 s idle window exceeds 20%, the runner waits a
+  minute and measures again, for up to 10 minutes. A further 10 s idle check follows each arm
+  block. An arm block whose idle utilisation before or after exceeds 20% is flagged, and the
+  analysis refuses to run until it has been discarded and measured again.
+
+note_2026-10-20_gpu_memory_spill: >
+  Recorded before any benchmark measurement used in H2; no rule changes. The second launch
+  (runs/20261020-214942-bench-both) was stopped in its first block, before any block finished.
+  PyTorch's memory cache had grown past the GPU's free memory, and on Windows the driver silently
+  moved 3.7 GB into shared system memory, which made everything several times slower. The runner
+  now caps PyTorch's allocator at the free GPU memory (minus 0.5 GB) whenever a model is loaded,
+  so that it clears its cache or reports out-of-memory instead of spilling. Each arm block records
+  the cap and this process's shared GPU memory at its start and end; a rise of more than 0.5 GB
+  is logged. A check on 300 RAGTruth test items outside the measured and warm-up samples showed no
+  spill under the cap (shared memory steady at 0.08 GB). Its timings are not used.

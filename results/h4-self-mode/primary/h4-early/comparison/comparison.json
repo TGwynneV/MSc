@@ -1,0 +1,74 @@
+{
+  "baseline": "logprob",
+  "strata": {
+    "all": {
+      "n": 11630,
+      "prevalence": 0.20421324161650903,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.8572799909010776,
+      "probe_auroc_ci95": [
+        0.8438895928348173,
+        0.8711471280424382
+      ],
+      "probe_auroc_one_sided_lower": 0.8438895928348173,
+      "baseline_auroc": 0.7669421137933976,
+      "baseline_auroc_ci95": [
+        0.7463141980216647,
+        0.7867906827689476
+      ],
+      "difference": 0.09033787710768004,
+      "difference_ci95": [
+        0.07512235376185253,
+        0.10726120361310382
+      ],
+      "difference_one_sided_lower": 0.07512235376185253,
+      "n_boot": 5000
+    },
+    "answerable=False": {
+      "n": 5945,
+      "prevalence": 0.37207737594617324,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.8908337446817375,
+      "probe_auroc_ci95": [
+        0.8759629476037883,
+        0.9043680903833472
+      ],
+      "probe_auroc_one_sided_lower": 0.8759629476037883,
+      "baseline_auroc": 0.8262115562823922,
+      "baseline_auroc_ci95": [
+        0.8084773604812443,
+        0.8443111034430729
+      ],
+      "difference": 0.0646221883993453,
+      "difference_ci95": [
+        0.050146725152755096,
+        0.07769915571311313
+      ],
+      "difference_one_sided_lower": 0.050146725152755096,
+      "n_boot": 5000
+    },
+    "answerable=True": {
+      "n": 5685,
+      "prevalence": 0.02867194371152155,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.7598596134147182,
+      "probe_auroc_ci95": [
+        0.7252503726234711,
+        0.7872646636172858
+      ],
+      "probe_auroc_one_sided_lower": 0.7252503726234711,
+      "baseline_auroc": 0.8012201056343505,
+      "baseline_auroc_ci95": [
+        0.7704470901482123,
+        0.829085955783694
+      ],
+      "difference": -0.04136049221963234,
+      "difference_ci95": [
+        -0.0820368166477368,
+        -0.0014277437963922126
+      ],
+      "difference_one_sided_lower": -0.0820368166477368,
+      "n_boot": 5000
+    }
+  }
+}

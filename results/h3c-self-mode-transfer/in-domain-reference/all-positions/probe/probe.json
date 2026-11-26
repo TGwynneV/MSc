@@ -1,0 +1,71 @@
+{
+  "artifact_id": "d5bb6296aa77696a24f32f52377ccc1536f6d2c64667863aebdcad56bf36562c",
+  "version": 1,
+  "candidate": {
+    "position": "answer_mean",
+    "layer": "L14",
+    "C": 0.01
+  },
+  "state": {
+    "bias": -5.427940845489502,
+    "C": 0.01,
+    "converged": true,
+    "iterations": 97
+  },
+  "calibration": {
+    "a": 0.6481929432076922,
+    "b": -0.43385892781685587
+  },
+  "threshold": 0.06480025668199106,
+  "fingerprint": {
+    "model_key": "llama-3.1-8b",
+    "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "precision": "w8",
+    "template_id": "self-answer-v1",
+    "template_hash": "073326a3461b2724",
+    "mode": "self"
+  },
+  "training": {
+    "dataset": "halueval",
+    "mode": "self",
+    "labels": "primary",
+    "pool": "split in {train, none}, labelled",
+    "subset": null,
+    "n": 8457,
+    "prevalence": 0.05829490363012889,
+    "n_groups": 8407,
+    "segment_id": "halueval-self-w8"
+  },
+  "estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8668312680897711,
+    "auroc_low": 0.848904568871949,
+    "auroc_high": 0.8828576351997304,
+    "n_boot": 1000
+  },
+  "protocol": {
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "stage_a_C": 0.1,
+    "solver": "lbfgs-float32",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "top_k": 3,
+    "seed": 0,
+    "positions": null,
+    "layers": null
+  },
+  "provenance": {
+    "git": {
+      "commit": "8fb53965fc139f994f9914909321c832944cae67",
+      "dirty": true
+    },
+    "run": "C:\\Users\\tomgw\\dev\\daimonion\\runs\\20261020-191700-fit-self-llama-3.1-8b-halueval",
+    "created": "2026-10-20T19:40:48.297863+00:00"
+  }
+}

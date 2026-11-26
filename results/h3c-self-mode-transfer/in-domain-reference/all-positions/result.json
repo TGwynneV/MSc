@@ -1,0 +1,25 @@
+{
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\self-halueval\\d5bb6296aa77696a",
+  "artifact_id": "d5bb6296aa77696a24f32f52377ccc1536f6d2c64667863aebdcad56bf36562c",
+  "final": "answer_mean/L14/C=0.01",
+  "chosen_per_run": {
+    "outer2": "answer_mean/L15/C=0.01",
+    "final": "answer_mean/L14/C=0.01",
+    "outer0": "answer_mean/L14/C=0.01",
+    "outer1": "answer_mean/L15/C=0.01",
+    "outer3": "answer_mean/L15/C=0.01",
+    "outer4": "answer_mean/L15/C=0.01"
+  },
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8668312680897711,
+    "auroc_low": 0.848904568871949,
+    "auroc_high": 0.8828576351997304,
+    "n_boot": 1000
+  },
+  "calibration": {
+    "a": 0.6481929432076922,
+    "b": -0.43385892781685587
+  },
+  "threshold": 0.06480025668199106
+}

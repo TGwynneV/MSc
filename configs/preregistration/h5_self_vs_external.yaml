@@ -1,0 +1,87 @@
+# Pre-registration: H5 (self-knowledge vs external judgement), SQuAD 2.0 self-mode answers.
+# Must be committed BEFORE any H5 reader extraction, reader probe fit or Lynx run on these
+# answers; the git history of this file is the evidence.
+# Drafted and approved by the researcher 2026-10-13; locked by the commit that adds it.
+hypothesis: >
+  Non-directional: on identical answers, does the generating model's own hidden state detect its
+  hallucinations better or worse than external judges reading the finished answer?
+
+disclosure: >
+  The answers, labels and sealed test are those of H4 (configs/preregistration/h4_self_mode.yaml).
+  H4's results on this test set are known, including the self-probes' test scores, which are
+  reused here unchanged: no self-probe is refitted or re-tuned. No reader probe or Lynx output on
+  these answers exists yet.
+
+answers:
+  generator: llama-3.1-8b (w8), template self-answer-v1; the 31,926 SQuAD 2.0 answers of H4
+  labels: >
+    The confirmatory H4 rule labels (data/self/llama-3.1-8b-w8/squad_v2.parquet); unlabelled
+    answers (abstained on answerable, borderline, empty) are excluded throughout.
+  training_pool: labelled official-train answers (19,264; groups = Wikipedia article)
+  test_set: labelled official-validation answers (11,630; 5,685 answerable, 163 hallucinated)
+  derived_reader_dataset: >
+    Each labelled answer as a reader-mode example (document, question, generated answer, label),
+    with the same example ids, groups and splits, so every detector scores identical items.
+
+detectors:
+  S_self: H4 confirmatory probe, artifact 1ed0d3095ae408c0 (answer_mean / L15); existing scores
+  S_early: H4-early confirmatory probe, artifact 68f1d0b7cdeb7d43 (pre_answer / L17); existing
+  R_llama: >
+    Llama-3.1-8B-Instruct as a READER of its own finished answers (w8, reader-evaluative-v1), the
+    same model from an external vantage point; probe selected by the H1 nested-CV procedure on the
+    training pool (every position x layer, C in {0.01, 0.1, 1, 10}), frozen, tested once
+  R_qwen: >
+    Qwen2.5-7B-Instruct as a reader (w8, reader-evaluative-v1), a different model family; same
+    probe procedure and training pool as R_llama
+  J_lynx: >
+    Lynx-8B (w8), model-card prompt verbatim, greedy, max_new_tokens 600, with QUESTION = the
+    question, DOCUMENT = the SQuAD paragraph, ANSWER = the generated answer; score = P(FAIL) as
+    in H1. Run on the test answers only (Lynx needs no training).
+  lynx_missing_score_policy: >
+    Where P(FAIL) is unavailable but a verdict parsed, the score is 1.0 for FAIL and 0.0 for
+    PASS; where the output is unparseable, the answer is excluded from every detector's
+    comparison (paired), and the count is reported.
+
+primary_tests:
+  population: answerable test questions only (5,685 answers, 163 hallucinated)
+  rationale: >
+    H4 showed that on unanswerable questions the label is largely visible in the answer's wording
+    (whether the model declined), which every answer-reading detector can see; the answerable
+    subset is where self-knowledge and external judgement genuinely compete.
+  contrasts: [S_self - R_llama, S_self - R_qwen, S_self - J_lynx]
+  statistic: difference in AUROC on identical answers
+  inference: >
+    Paired grouped bootstrap (groups = article title), 5,000 resamples, seed 0; two-sided p-value
+    = 2 x min(share of resampled differences <= 0, share >= 0), each share with the standard +1
+    correction (k + 1) / (n + 1) so no p-value is exactly zero, capped at 1.
+  multiplicity: Holm across the three contrasts at family-wise alpha 0.05 (two-sided)
+  reporting: >
+    For each contrast: the difference, its 95% interval, the Holm-adjusted decision and its sign
+    (self better, external better, or no detectable difference). H5 is non-directional: any of
+    these is a result.
+
+secondary_reported_not_tested:
+  - R_llama - R_qwen (model identity at the same external vantage point)
+  - S_early against each external detector (before speaking vs after reading)
+  - J_lynx against each reader probe
+  - every contrast on all test answers and on unanswerable questions only
+  - each detector's AUROC with 95% interval, AUPRC with prevalence, per stratum
+  - the reader probes' selected position, layer and C, and their outer-CV estimates
+
+interpretation_fixed_in_advance:
+  - >
+    S_self vs R_llama isolates the vantage point (same model, same answers): a difference is
+    evidence about self-knowledge itself. S_self vs R_qwen mixes vantage point and model; read it
+    together with R_llama - R_qwen.
+  - >
+    With 163 hallucinations in the primary population, intervals will be wide; "no detectable
+    difference" is not evidence of equality.
+  - >
+    The labels carry the H4 limitation (about 3 of 14 answerable rule-"hallucinated" labels
+    wrong). Every detector is scored against the same labels, so the noise is shared, but it can
+    still attenuate differences.
+
+sealed_test: >
+  The two reader probes are evaluated once each on the derived dataset's test split (new test-set
+  ids, because each reader's features have their own fingerprint); every evaluation is logged.
+  The self-probes are not re-evaluated: their existing H4 sealed-test scores are reused.

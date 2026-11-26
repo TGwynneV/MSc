@@ -1,0 +1,30 @@
+{
+  "command": "probe fit",
+  "model": "llama-3.1-8b",
+  "dataset": "ragtruth",
+  "precision": "bf16",
+  "mode": "reader",
+  "limit": null,
+  "labels": "primary",
+  "pool": "split in {train, none}, labelled",
+  "protocol": {
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "stage_a_C": 0.1,
+    "solver": "lbfgs-float32",
+    "C_grid": [
+      0.01
+    ],
+    "top_k": 3,
+    "seed": 0,
+    "positions": [
+      "final"
+    ],
+    "layers": [
+      "L19"
+    ]
+  },
+  "segment": "C:\\Users\\tomgw\\dev\\daimonion\\data\\features\\464246065754424e\\ragtruth-bf16-first19",
+  "keep_layers": 19,
+  "n_pool": 15090
+}

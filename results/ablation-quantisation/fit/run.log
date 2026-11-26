@@ -1,0 +1,3 @@
+2026-11-02 16:36:38,641 INFO daimonion.evaluation.protocol: stage A: position final done
+2026-11-02 16:37:03,258 INFO daimonion.evaluation.protocol: chosen per run: {'outer0': 'final/L19/C=0.01', 'outer1': 'final/L19/C=0.01', 'outer2': 'final/L19/C=0.01', 'outer3': 'final/L19/C=0.01', 'outer4': 'final/L19/C=0.01', 'final': 'final/L19/C=0.01'}
+2026-11-02 16:37:03,259 INFO daimonion.evaluation.protocol: outer estimate AUROC 0.879 [0.873, 0.886]

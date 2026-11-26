@@ -1,0 +1,116 @@
+# Pre-registration: H2-parity. The H2 cost comparison at full (bf16) precision, removing the bias
+# that w8 places on Lynx's token-by-token generation.
+# Must be committed BEFORE any parity measurement; the git history of this file is the evidence.
+# Drafted and approved by the researcher 2026-10-28; locked by the commit that adds it.
+hypothesis: >
+  At full (bf16) precision in the same software on the same GPU, detecting a hallucination with a
+  hidden-state probe is still cheaper than judging the same answer with Lynx-8B, in latency and in
+  energy per answer. The study estimates by how much.
+
+disclosure: >
+  Motivated by the H2 result, which is known. H2 (configs/preregistration/h2_cost.yaml; run
+  runs/20261020-223210-bench-both, analysis runs/20261022-005413-bench-analysis) found both probes
+  cheaper at w8. The exogenous probe's latency was 0.91% of Lynx's at batch 1 and its energy 5.2% at
+  the best batch size. The endogenous probe added 0.003% of Lynx's latency. The w8 scheme
+  dequantises every weight at every forward pass, a fixed cost per pass. Lynx makes about 140-190
+  passes per answer (one per generated token) and the exogenous probe makes one, so w8 inflates
+  Lynx's cost more than the probe's and biases the H2 ratios in the probes' favour. H2's results are
+  unchanged and stay reported as measured at w8. This study measures the comparison at bf16, which
+  becomes the figure the discussion leads with.
+
+why_shortened_models: >
+  An 8B model's bf16 weights (about 16 GB) do not fit in the GPU's 16 GB with room to run. Almost
+  all of the cost lies in the 32 identical decoder layers, so a model's cost grows in a straight line
+  with its number of layers. We therefore time copies of each model keeping only their first 8, 16
+  and 24 decoder layers (embeddings, final normalisation and output head unchanged). At bf16 they fit
+  in memory. Each item's 32-layer cost is predicted from the fitted line. The shortened models'
+  outputs are meaningless and unused; only their cost is measured.
+
+design:
+  models_and_depths: >
+    Llama-3.1-8B (the exogenous and endogenous arms) and Lynx-8B, each at depths 8, 16 and 24, each at
+    bf16 and at w8. The w8 copies serve the validation check below and measure the w8 penalty directly.
+  items: >
+    60 of H2's 300 measured items per pair, drawn with seed 0 stratified as in H2 (20 per
+    prompt-length tertile for RAGTruth; 30 answerable and 30 unanswerable for SQuAD), and 10 of H2's
+    warm-up items for warm-up.
+  arms:
+    E_exogenous: >
+      The reader's forward pass over the full prompt at the given depth, then the probe applied to
+      the last layer present: the cost of a pass through that many layers. At depths below the H1
+      probe's layer (19) the score is meaningless and unused.
+    J_lynx: >
+      Lynx's prompt at the given depth, generating exactly as many tokens as Lynx generated for that
+      item in the H2 run (identical across H2's five repeats; median 200 on RAGTruth and 138 on
+      SQuAD), so that the shortened model does the work the full model did.
+    N_endogenous: >
+      Generation on the SQuAD questions, plain and with the H4 probe's hook at its layer (15), at
+      depths 16 and 24 only (8 is below the probe's layer). Each question generates exactly as many
+      tokens as in H2 (from H2's plain runs). The added cost is probed minus plain, item by item.
+  measurement: >
+    Batch size 1, as H2's latency measurement, with H2's timing, warm-up, idle-power and contamination
+    rules, its 10 s minimum block and its memory cap. Per-item latency for every arm. Energy per item
+    from each block's energy counter net of idle power. 3 repeats; each depth and precision is its own
+    block, loaded in a balanced order that is reversed on alternate repeats.
+  not_measured: >
+    Throughput and energy at larger batch sizes, which would need every combination of depth, batch
+    size and precision; batch 1 is the like-for-like comparison of a single answer.
+
+prediction_to_32_layers: >
+  For each item and arm, the median time over repeats at depths 8, 16 and 24 is fitted by least
+  squares, time = a + b x depth, and evaluated at 32. Energy per item uses the same fit on each
+  block's net energy per item. N's added cost does not depend on depth beyond the probe's layer: its
+  32-layer value is the mean of depths 16 and 24, and their difference is reported.
+
+validation_of_the_method: >
+  Fixed before any measurement. The same prediction made from the w8 copies at depths 8, 16 and 24
+  must agree with H2's actually measured 32-layer w8 batch-1 latency for E and J. The median relative
+  error over items must lie within 10%. The straight line must also hold: the depth-16 value predicted
+  from depths 8 and 24 must lie within 5% of the measured one (median over items). If either check
+  fails, the bf16 predictions are reported as unreliable and no parity claim is made.
+
+primary_tests:
+  ratios: >
+    The bf16 cost of each probe arm divided by Lynx's on the same items. Latency: the ratio of the
+    medians of the predicted 32-layer per-item times, with a bootstrap over items (5,000 resamples,
+    seed 0). Energy: the ratio of predicted 32-layer energy per item, per repeat.
+  H2p_exogenous: E vs Lynx on the RAGTruth items
+  H2p_endogenous: N's added cost vs Lynx on the SQuAD answers
+  supported_if: >
+    For each test, the one-sided 97.5% upper bound of the latency ratio (Bonferroni across the two
+    tests) and the largest per-repeat energy ratio are both below 1.
+  headline: >
+    The bf16 ratios with their 95% intervals, as percentages of Lynx's cost, and the endogenous probe's
+    added cost as a share of bf16 generation.
+
+secondary_reported_not_tested:
+  - the w8 penalty per arm at each depth (w8 time / bf16 time), showing how much w8 favoured the probes
+  - the H2 w8 ratios beside the bf16 ratios
+  - Lynx's bf16 and w8 seconds per generated token
+  - the validation checks in full
+
+caveats_fixed_in_advance:
+  - >
+    bf16 in this software (PyTorch, Hugging Face generation, no fused or compiled kernels) is not a
+    production serving system. Dedicated serving software would be faster for every arm, and probably
+    most for Lynx's batched generation. The claim is "at equal precision in the same software on this
+    hardware".
+  - >
+    Prediction to 32 layers assumes per-layer costs are uniform. The validation check tests this
+    against measured w8 costs, which is the closest available check.
+  - Batch 1 only, so H2's best-batch energy comparison has no bf16 counterpart.
+
+implementation_required_before_execution:
+  - loading a model with only its first k decoder layers, at bf16 or w8
+  - a fixed-length generation mode for Lynx and the endogenous arm (exactly n new tokens per item)
+  - the exogenous arm reading the last available layer when the probe's layer is deeper than the model
+  - the parity runner and the prediction, validation and ratio analysis, with unit tests
+
+note_2026-10-28_first_launch: >
+  No rule changes. The first launch (runs/20261028-170451-bench-parity-both) finished two blocks
+  and then ran out of GPU memory loading the third model. Each block's model was still referenced
+  after the block, so it was never freed, and the second block ran with the first block's model
+  still resident. Both blocks are discarded and that run is not used. The runner now releases every
+  reference to a block's model and lifts the previous allocator cap before loading the next. Like
+  H2, it also records shared GPU memory per block, to detect any spill into system memory. The run
+  restarts from the beginning.

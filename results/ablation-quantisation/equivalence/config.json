@@ -1,0 +1,9 @@
+{
+  "command": "compare-probes",
+  "a": "runs\\20261102-163733-test-reader-llama-3.1-8b-ragtruth-QA\\predictions.parquet",
+  "b": "results\\h1-regime-a\\sealed-test\\predictions.parquet",
+  "dataset": "ragtruth",
+  "margin": 0.05,
+  "alpha_each_one_sided": 0.05,
+  "n_boot": 5000
+}

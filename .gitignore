@@ -1,0 +1,30 @@
+# Environments
+.venv/
+.env
+
+# Python artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Research data, features, runs and model artefacts (large; never committed).
+# Anchored to the repo root so source packages such as src/daimonion/data are NOT ignored.
+/data/
+/runs/
+/artifacts/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

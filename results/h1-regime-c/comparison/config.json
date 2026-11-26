@@ -1,0 +1,12 @@
+{
+  "command": "compare-lynx-family",
+  "dataset": "halubench",
+  "lynx": "C:\\Users\\tomgw\\dev\\daimonion\\data\\baselines\\lynx-8b-w8\\halubench-all",
+  "predictions": {
+    "FinanceBench": "runs\\20261015-192429-test-reader-llama-3.1-8b-halubench-FinanceBench\\predictions.parquet",
+    "HaluEval": "runs\\20261015-192449-test-reader-llama-3.1-8b-halubench-halueval\\predictions.parquet"
+  },
+  "delta": 0.05,
+  "family_alpha": 0.05,
+  "n_boot": 5000
+}

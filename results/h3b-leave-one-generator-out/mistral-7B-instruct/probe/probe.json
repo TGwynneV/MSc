@@ -1,0 +1,70 @@
+{
+  "artifact_id": "0f73d475eac622398e46ea9b06afedb0b2e5c64993abefc8189dcc1197e95bfa",
+  "version": 1,
+  "candidate": {
+    "position": "final",
+    "layer": "L17",
+    "C": 0.01
+  },
+  "state": {
+    "bias": -0.6391793489456177,
+    "C": 0.01,
+    "converged": true,
+    "iterations": 213
+  },
+  "calibration": {
+    "a": 0.8060479695672885,
+    "b": -0.08071784391693197
+  },
+  "threshold": 0.41856324621506696,
+  "fingerprint": {
+    "model_key": "llama-3.1-8b",
+    "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "precision": "w8",
+    "template_id": "reader-evaluative-v1",
+    "template_hash": "e205996e4350641c",
+    "mode": "reader"
+  },
+  "training": {
+    "dataset": "ragtruth",
+    "mode": "reader",
+    "pool": "official train split, generators other than mistral-7B-instruct, labelled",
+    "held_out_generator": "mistral-7B-instruct",
+    "n": 12575,
+    "prevalence": 0.3991252485089463,
+    "n_groups": 2515,
+    "segment_id": "ragtruth-w8"
+  },
+  "estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8758817077424474,
+    "auroc_low": 0.8690588891595109,
+    "auroc_high": 0.8826584387559148,
+    "n_boot": 1000
+  },
+  "protocol": {
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "stage_a_C": 0.1,
+    "solver": "lbfgs-float32",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "top_k": 3,
+    "seed": 0,
+    "positions": null,
+    "layers": null
+  },
+  "provenance": {
+    "git": {
+      "commit": "5a12ee7c6a574b4daff491b50a4789d21835221f",
+      "dirty": true
+    },
+    "run": "C:\\Users\\tomgw\\dev\\daimonion\\runs\\20261012-032821-logo-llama-3.1-8b-ragtruth-mistral-7B-instruct",
+    "created": "2026-10-12T04:45:55.258745+00:00"
+  }
+}

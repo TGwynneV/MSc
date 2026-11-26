@@ -1,0 +1,11 @@
+key: halubench
+name: HaluBench
+licence: "CC-BY-NC (non-commercial); source datasets carry their own licences"
+commercial_use: false
+source:
+  kind: hf_dataset
+  repo: PatronusAI/HaluBench
+  revision: 5966a87929f51c204ab3cbef986b449495cc97b6
+  files:
+    - path: data/test-00000-of-00001.parquet
+      sha256: c7e9cf966085ffae88d2947744418a05a26ea94380c35c238b9fc12ecb874cdc

@@ -1,0 +1,74 @@
+{
+  "baseline": "logprob",
+  "strata": {
+    "all": {
+      "n": 11691,
+      "prevalence": 0.20177914635189462,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.8603970085110566,
+      "probe_auroc_ci95": [
+        0.846577049487823,
+        0.8743855987341402
+      ],
+      "probe_auroc_one_sided_lower": 0.846577049487823,
+      "baseline_auroc": 0.7647602082802236,
+      "baseline_auroc_ci95": [
+        0.7444385242979038,
+        0.7846466530985188
+      ],
+      "difference": 0.09563680023083299,
+      "difference_ci95": [
+        0.08067439167970654,
+        0.11235246057043778
+      ],
+      "difference_one_sided_lower": 0.08067439167970654,
+      "n_boot": 5000
+    },
+    "answerable=False": {
+      "n": 5945,
+      "prevalence": 0.37207737594617324,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.889460188175546,
+      "probe_auroc_ci95": [
+        0.8750074276089521,
+        0.9029596268195317
+      ],
+      "probe_auroc_one_sided_lower": 0.8750074276089521,
+      "baseline_auroc": 0.8270704226853115,
+      "baseline_auroc_ci95": [
+        0.8094574669348771,
+        0.8448264844270823
+      ],
+      "difference": 0.06238976549023445,
+      "difference_ci95": [
+        0.04868002620745156,
+        0.07506250147912034
+      ],
+      "difference_one_sided_lower": 0.04868002620745156,
+      "n_boot": 5000
+    },
+    "answerable=True": {
+      "n": 5746,
+      "prevalence": 0.025583014270797077,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.7630298413346407,
+      "probe_auroc_ci95": [
+        0.7286686292818149,
+        0.7914464365068117
+      ],
+      "probe_auroc_one_sided_lower": 0.7286686292818149,
+      "baseline_auroc": 0.8104812205289331,
+      "baseline_auroc_ci95": [
+        0.7746403487712162,
+        0.8431834564541085
+      ],
+      "difference": -0.04745137919429243,
+      "difference_ci95": [
+        -0.092092801477241,
+        -0.0053543548859044015
+      ],
+      "difference_one_sided_lower": -0.092092801477241,
+      "n_boot": 5000
+    }
+  }
+}

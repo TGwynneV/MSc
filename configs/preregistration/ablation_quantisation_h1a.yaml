@@ -1,0 +1,71 @@
+# Pre-registration: quantisation ablation on the primary endpoint (H1 regime A).
+# Must be committed BEFORE any bf16 feature is extracted; the git history of this file is the
+# evidence.
+# Drafted 2026-10-28; approved by the researcher 2026-11-02; locked by the commit that adds it.
+question: >
+  Does storing the reader's weights at w8 (int8, weight-only) change how well the H1 probe detects
+  hallucinations? Every reported result used w8. This ablation repeats the primary endpoint with the
+  reader's hidden states computed at full (bf16) precision, holding everything else fixed.
+
+disclosure: >
+  H1-A's w8 result is known: probe AUROC 0.879 on RAGTruth test QA (900 answers, 160 hallucinated),
+  with the H1 probe (artifact 5e660dc32f47b7e0, final / L19 / C = 0.01). The w8 fidelity check is
+  also known: hidden states at the probe positions agree with a bf16 reference at cosine 0.9983 or
+  above (layer 16). No bf16 RAGTruth feature has been extracted and no bf16 probe has been fitted.
+  The ablation evaluates a second probe, at a different precision, on the H1-A test items. These are
+  the same answers as the sealed test, and the look is declared here.
+
+why_a_shortened_model: >
+  The 8B reader does not fit the GPU at bf16. The probe reads layer 19, and a decoder layer's output
+  depends only on the layers before it. So the reader keeps only its first 19 decoder layers, which
+  fit at bf16 and compute exactly the bf16 hidden states at layer 19 that the full model would.
+  This is verified on a small model in the test suite (H2-parity tooling).
+
+design:
+  features: >
+    Llama-3.1-8B (bf16, first 19 decoder layers), reader-evaluative-v1, every RAGTruth item (the
+    15,090 training answers and the 2,700 test answers), extracted exactly as in H1 apart from the
+    precision.
+  probe: >
+    The H1 probe's configuration, held fixed rather than re-selected: position final, layer 19,
+    C = 0.01, standardised features, the same solver and seed. It is fitted by the H1 procedure
+    restricted to this one configuration (nested grouped CV for an outer estimate, then a refit on
+    the whole training pool) and frozen. Re-selecting position and layer is not possible at bf16,
+    because only layers 1-19 are available, and would confound precision with selection.
+  test: >
+    The frozen bf16 probe is scored once on RAGTruth test QA (900 answers) and logged as a sealed
+    evaluation. Its test-set identifier differs from H1-A's because the feature fingerprint includes
+    the precision.
+
+primary_analysis:
+  statistic: AUROC(bf16 probe) - AUROC(w8 H1 probe) on the same 900 test answers
+  inference: paired grouped bootstrap (groups = source document), 5,000 resamples, seed 0
+  decision: >
+    Equivalence by two one-sided tests at alpha = 0.05: the probes are judged equivalent if the 90%
+    interval of the difference lies within (-0.05, +0.05). The margin is H1's non-inferiority margin
+    (Section 8.3 of the methodology), the smallest difference treated as practically meaningful in
+    this study.
+  reported_regardless: the difference with its 95% interval, and each probe's AUROC with its interval
+
+secondary_reported_not_tested:
+  - the outer cross-validation AUROC of the bf16 configuration beside H1's w8 estimate (0.879)
+  - >
+    the frozen w8 H1 probe applied to the bf16 features without refitting, showing whether a probe
+    trained at one precision can be used at the other
+  - the cosine similarity between bf16 and w8 layer-19 final-position features, per item, on the test
+    answers
+  - each probe's AUPRC, Brier score and calibration error on the test answers
+
+interpretation_fixed_in_advance:
+  - >
+    If equivalent, w8 is judged not to have affected the primary endpoint, and the precision caveat
+    in the methodology is narrowed accordingly. If the interval extends beyond the margin in either
+    direction, all w8 results carry the measured difference as a stated limitation.
+  - >
+    This tests one probe configuration on one dataset. It does not show that w8 leaves every probe or
+    every layer unaffected; the feature-similarity figures speak to that more broadly.
+
+implementation_required_before_execution:
+  - extraction with a shortened model (`extract --keep-layers 19 --precision bf16`)
+  - probe fitting restricted to given layers and C values (`probe fit --layers L19 --c-grid 0.01`)
+  - the paired comparison of two sealed-test prediction files, with the equivalence decision

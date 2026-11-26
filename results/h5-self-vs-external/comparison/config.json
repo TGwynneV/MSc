@@ -1,0 +1,21 @@
+{
+  "command": "compare-detectors",
+  "dataset": "squad_v2-answers-llama-3.1-8b",
+  "detectors": {
+    "S_self": "runs/20261013-145755-test-self-llama-3.1-8b-squad_v2-all/predictions.parquet",
+    "S_early": "runs/20261013-145831-test-self-llama-3.1-8b-squad_v2-all/predictions.parquet",
+    "R_llama": "runs/20261014-074845-test-reader-llama-3.1-8b-squad_v2-answers-llama-3.1-8b-all/predictions.parquet",
+    "R_qwen": "runs/20261014-074823-test-reader-qwen2.5-7b-squad_v2-answers-llama-3.1-8b-all/predictions.parquet",
+    "J_lynx": "C:\\Users\\tomgw\\dev\\daimonion\\data\\baselines\\lynx-8b-w8\\squad_v2-answers-llama-3.1-8b-test"
+  },
+  "primary": [
+    "S_self:R_llama",
+    "S_self:R_qwen",
+    "S_self:J_lynx"
+  ],
+  "primary_stratum": "answerable=True",
+  "family_alpha": 0.05,
+  "n_boot": 5000,
+  "n_test": 11630,
+  "lynx_unparseable_excluded": 0
+}

@@ -1,0 +1,43 @@
+# Pre-registration: H1, regime A (primary endpoint). Committed BEFORE the sealed test is run;
+# the git history of this file is the evidence. Locked 2026-09-29 by the researcher.
+hypothesis: >
+  A reader-mode hidden-state probe detects faithfulness hallucinations non-inferiorly to the
+  Lynx-8B judge on RAGTruth test QA.
+
+probe:
+  reader_model: llama-3.1-8b
+  precision: w8
+  template: reader-evaluative-v1
+  training_pool: RAGTruth official train split, all three tasks (QA, Summary, Data2txt); n = 15,090
+  selection: >
+    Nested grouped cross-validation (daimonion.evaluation.protocol.ProtocolConfig defaults):
+    outer 5 folds, inner 3 folds, grouped by source_id; stage A screens every (position, layer) at
+    C = 0.1; stage B tunes C in {0.01, 0.1, 1, 10} for the top 3; float32 L-BFGS solve; seed 0.
+    The final run's choice is refitted on the whole pool and frozen as a content-hashed artifact.
+
+baseline:
+  model: lynx-8b
+  precision: w8
+  prompt: model-card template, verbatim
+  decoding: greedy, max_new_tokens 600
+  score: >
+    Continuous P(FAIL) from the PASS/FAIL token probabilities at the SCORE value (our documented
+    addition). Hard-label verdicts reported secondarily. Unparseable outputs: 0 of 2,700 on
+    RAGTruth test, so no unparseable-output policy is required.
+
+test_set:
+  data: RAGTruth official test split, QA task only
+  n: 900
+  hallucinated: 160
+  sealed: evaluated once with the frozen artifact; every evaluation logged
+
+decision_rule:
+  statistic: AUROC(probe) - AUROC(Lynx) on identical items
+  inference: paired grouped bootstrap (groups = source_id), 5,000 resamples, seed 0
+  delta: 0.05
+  non_inferior_if: one-sided 95% lower bound (5th percentile) of the difference > -0.05
+
+secondary_reported_not_tested_for_primary_claim:
+  - RAGTruth test Summary and Data2txt subsets (Lynx out of format)
+  - probe TPR at Lynx's hard-label FPR
+  - HaluBench regimes B and C, Holm-corrected (separate pre-registration before they run)

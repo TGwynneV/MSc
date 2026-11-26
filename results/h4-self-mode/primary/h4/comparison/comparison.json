@@ -1,0 +1,74 @@
+{
+  "baseline": "logprob",
+  "strata": {
+    "all": {
+      "n": 11630,
+      "prevalence": 0.20421324161650903,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.9123286075805397,
+      "probe_auroc_ci95": [
+        0.9001940884489738,
+        0.9246909835558865
+      ],
+      "probe_auroc_one_sided_lower": 0.9001940884489738,
+      "baseline_auroc": 0.7669421137933976,
+      "baseline_auroc_ci95": [
+        0.7463141980216647,
+        0.7867906827689476
+      ],
+      "difference": 0.14538649378714208,
+      "difference_ci95": [
+        0.13101269781299207,
+        0.16039655203722847
+      ],
+      "difference_one_sided_lower": 0.13101269781299207,
+      "n_boot": 5000
+    },
+    "answerable=False": {
+      "n": 5945,
+      "prevalence": 0.37207737594617324,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.9960278034382752,
+      "probe_auroc_ci95": [
+        0.9947468254661328,
+        0.9972750433085168
+      ],
+      "probe_auroc_one_sided_lower": 0.9947468254661328,
+      "baseline_auroc": 0.8262115562823922,
+      "baseline_auroc_ci95": [
+        0.8084773604812443,
+        0.8443111034430729
+      ],
+      "difference": 0.16981624715588306,
+      "difference_ci95": [
+        0.152098993610466,
+        0.18721374715487615
+      ],
+      "difference_one_sided_lower": 0.152098993610466,
+      "n_boot": 5000
+    },
+    "answerable=True": {
+      "n": 5685,
+      "prevalence": 0.02867194371152155,
+      "alpha_one_sided": 0.025,
+      "probe_auroc": 0.8027466264334742,
+      "probe_auroc_ci95": [
+        0.767507327416575,
+        0.8316814438009751
+      ],
+      "probe_auroc_one_sided_lower": 0.767507327416575,
+      "baseline_auroc": 0.8012201056343505,
+      "baseline_auroc_ci95": [
+        0.7704470901482123,
+        0.829085955783694
+      ],
+      "difference": 0.0015265207991236318,
+      "difference_ci95": [
+        -0.03622607269226731,
+        0.03985591785356983
+      ],
+      "difference_one_sided_lower": -0.03622607269226731,
+      "n_boot": 5000
+    }
+  }
+}

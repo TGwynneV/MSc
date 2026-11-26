@@ -1,0 +1,16 @@
+{
+  "command": "compare-baseline",
+  "predictions": "runs\\20261020-190540-test-self-llama-3.1-8b-halueval-all\\predictions.parquet",
+  "model": "llama-3.1-8b",
+  "dataset": "halueval",
+  "precision": "w8",
+  "mode": "self",
+  "labels": "primary",
+  "baseline": "logprob",
+  "baseline_fit": "logistic regression fitted on squad_v2's training pool, scored frozen on halueval's test rows",
+  "fit_dataset": "squad_v2",
+  "n_pool": 19264,
+  "stratify": "answerable",
+  "alpha_one_sided": 0.025,
+  "n_boot": 5000
+}

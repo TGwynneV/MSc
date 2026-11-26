@@ -1,0 +1,8 @@
+{
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5080"
+}

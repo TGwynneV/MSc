@@ -1,0 +1,25 @@
+{
+  "artifact": "C:\\Users\\tomgw\\dev\\daimonion\\artifacts\\probes\\llama-3.1-8b-w8\\self-squad_v2-repaired\\ed3299fb43a4b989",
+  "artifact_id": "ed3299fb43a4b98942a91bbae30561b56b0e75ca1506e670d2539ebdf25e8f3f",
+  "final": "answer_mean/L15/C=0.01",
+  "chosen_per_run": {
+    "outer3": "answer_last/L17/C=0.01",
+    "outer2": "answer_last/L21/C=0.01",
+    "outer0": "answer_mean/L15/C=0.01",
+    "outer1": "answer_mean/L17/C=0.01",
+    "outer4": "answer_mean/L17/C=0.01",
+    "final": "answer_mean/L15/C=0.01"
+  },
+  "outer_estimate": {
+    "method": "nested grouped CV (outer out-of-fold)",
+    "auroc": 0.8648678976519347,
+    "auroc_low": 0.849370330100088,
+    "auroc_high": 0.8793503095658621,
+    "n_boot": 1000
+  },
+  "calibration": {
+    "a": 0.5383738550099462,
+    "b": -0.5479331899686798
+  },
+  "threshold": 0.11888767208561397
+}
