@@ -1,5 +1,6 @@
-# daimonion
-
+# 🌬️ Daimonion: an LLM Truthfulness Probe
+### University of Wolverhampton, Dissertation
+## Introduction
 A research system for studying **faithfulness hallucination** in large language models by probing their
 internal (hidden) states. Built for an MSc Data Science dissertation.
 
@@ -27,11 +28,13 @@ uv run hf auth login
 
 Model weights are cached inside the repository at `data/hf-hub` (override with `HF_HUB_CACHE`).
 
-## Usage
-
+### ⇲ Diagnostics
 ```bash
-uv run daimonion diagnostics    # verify GPU, precision support and model access
+uv run daimonion diagnostics
 ```
+- **PyTorch ⥨ GPU** - compatibility assessed and PyTorch build mapped according to GPU driver, VRAM assessed.
+- **Precision Support** - confirms GPU compute precision-reduced number formats correctly (bf16, fp16, int8, w8).
+- **Model Access** - validates Hugging Face token, if Meta's license agreement has been accepted for gated models.
 
 ## Development
 
