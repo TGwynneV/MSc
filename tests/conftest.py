@@ -4,8 +4,16 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+import torch
 
 from daimonion.config import get_paths
+
+if not torch.cuda.is_available():
+    # A CUDA build of PyTorch on a machine with no NVIDIA driver (GitHub's Windows runner) crashes
+    # the process with an access violation when asked whether a CUDA graph is being captured, and
+    # transformers asks on every forward pass. Without a GPU no capture can be under way, so answer
+    # directly. Machines with a GPU are unaffected.
+    torch.cuda.is_current_stream_capturing = lambda: False  # type: ignore[assignment]
 
 
 @pytest.fixture
