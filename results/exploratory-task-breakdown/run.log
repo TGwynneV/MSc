@@ -1,0 +1,12 @@
+done: H3b gpt-3.5-turbo-0613
+done: H3b gpt-4-0613
+done: H3b llama-2-13b-chat
+done: H3b llama-2-70b-chat
+done: H3b llama-2-7b-chat
+done: H3b mistral-7B-instruct
+done: H3a DROP -> RAGTruth
+done: H3a FinanceBench -> RAGTruth
+done: H3a HaluEval -> RAGTruth
+done: H3a covidQA -> RAGTruth
+done: H3a pubmedQA -> RAGTruth
+wrote task_breakdown.json
