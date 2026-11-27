@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import platform
+import shutil
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -69,3 +70,13 @@ class Run:
         frame.to_parquet(path, index=False)
         frame.to_csv(self.path / f"{name}.csv", index=False)
         return path
+
+    def copy_record(self, dest: Path) -> None:
+        """Copy the run record into ``dest``, with a SOURCE file naming the run directory.
+
+        Used by analysis scripts kept under results/, so that their folder carries the same
+        configuration, git state, environment and log as every other reported result.
+        """
+        for name in ("config.json", "git.json", "environment.json", "run.log"):
+            shutil.copy2(self.path / name, dest / name)
+        (dest / "SOURCE").write_text(f"runs/{self.path.name}\n", encoding="utf-8")

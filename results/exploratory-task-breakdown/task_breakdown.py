@@ -12,6 +12,7 @@ Usage (from the repository root):
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +21,7 @@ from sklearn.linear_model import LogisticRegression
 
 from daimonion.data.prepare import processed_path
 from daimonion.evaluation.metrics import auroc
+from daimonion.evaluation.runs import Run
 from daimonion.evaluation.stats import grouped_bootstrap, paired_grouped_bootstrap
 
 RESULTS = Path(__file__).resolve().parents[1]
@@ -27,6 +29,7 @@ OUT = Path(__file__).resolve().parent
 N_BOOT, SEED, MIN_COUNT = 5000, 0, 10
 TASKS = ("QA", "Summary", "Data2txt")
 H3A_SOURCES = ("DROP", "FinanceBench", "HaluEval", "covidQA", "pubmedQA")
+log = logging.getLogger(__name__)
 
 
 def task_onehot(subset: np.ndarray) -> np.ndarray:
@@ -69,6 +72,10 @@ def summarise(name: str, y, s, g, subset, task_scores) -> dict:
 
 
 def main() -> None:
+    run = Run("exploratory-task-breakdown",
+              {"script": "results/exploratory-task-breakdown/task_breakdown.py",
+               "spec": "results/exploratory-task-breakdown/SPEC.md",
+               "n_boot": N_BOOT, "seed": SEED, "min_count": MIN_COUNT})
     f = pd.read_parquet(processed_path("ragtruth")).reset_index(drop=True)
     y_all = f["label"].to_numpy(dtype=np.int64)
     split, subset, gen = (f[c].to_numpy() for c in ("split", "subset", "generator"))
@@ -89,7 +96,7 @@ def main() -> None:
         entry["reference"] = summarise("H1-A probe (reference)", y,
                                        aligned(path, "p_reference", f, te), gg, sub, task_s)
         h3b.append(entry)
-        print(f"done: H3b {g}", flush=True)
+        log.info("done: H3b %s", g)
     result["h3b"] = h3b
 
     # H3a, RAGTruth as the target: five frozen HaluBench probes on the full test split.
@@ -102,11 +109,12 @@ def main() -> None:
         path = RESULTS / "h1-regime-b-h3a/h3a-matrix" / f"predictions__{src}__RAGTruth.parquet"
         h3a["probes"].append(summarise(f"{src} probe", y, aligned(path, "p_raw", f, te), gg, sub,
                                        task_s))
-        print(f"done: H3a {src} -> RAGTruth", flush=True)
+        log.info("done: H3a %s -> RAGTruth", src)
     result["h3a_ragtruth_target"] = h3a
 
     (OUT / "task_breakdown.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print("wrote task_breakdown.json")
+    log.info("wrote task_breakdown.json")
+    run.copy_record(OUT)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,167 @@
+{
+ "status": "pre-registered secondary analyses, reported without a test or decision",
+ "h1c_lynx_auprc": {
+  "excluded_unparseable": 0,
+  "FinanceBench": {
+   "n": 1000,
+   "prevalence": 0.5,
+   "lynx_auroc": 0.750774,
+   "lynx_auprc": 0.7233204948207429
+  },
+  "HaluEval": {
+   "n": 10000,
+   "prevalence": 0.501,
+   "lynx_auroc": 0.9087754951019804,
+   "lynx_auprc": 0.9243707717977783
+  }
+ },
+ "h2_latency_by_prompt_length": {
+  "exogenous": {
+   "prompt_tokens_tertile_edges": [
+    386.0,
+    553.0,
+    676.6666666666666,
+    1103.0
+   ],
+   "Lynx (J)": {
+    "n_items": 300,
+    "spearman_rho": 0.03801182651743546,
+    "spearman_p": 0.511906042236422,
+    "median_seconds_by_tertile": {
+     "short": 16.96915340004489,
+     "medium": 18.427337800036184,
+     "long": 18.25757600000361
+    }
+   },
+   "probe, 32 layers (E full)": {
+    "n_items": 300,
+    "spearman_rho": 0.9861454361224746,
+    "spearman_p": 1.484115373761256e-234,
+    "median_seconds_by_tertile": {
+     "short": 0.1466257000574842,
+     "medium": 0.16210159996990114,
+     "long": 0.1791275999858044
+    }
+   },
+   "probe, 19 layers (E truncated)": {
+    "n_items": 300,
+    "spearman_rho": 0.9839253813609198,
+    "spearman_p": 5.2202767860541555e-225,
+    "median_seconds_by_tertile": {
+     "short": 0.08835440000984818,
+     "medium": 0.09750339994207025,
+     "long": 0.10780324996449053
+    }
+   }
+  },
+  "endogenous": {
+   "prompt_tokens_tertile_edges": [
+    221.0,
+    315.0,
+    362.66666666666663,
+    663.0
+   ],
+   "Lynx (J)": {
+    "n_items": 300,
+    "spearman_rho": 0.22372427046104942,
+    "spearman_p": 9.287237755069329e-05,
+    "median_seconds_by_tertile": {
+     "short": 11.997116300044581,
+     "medium": 12.00812859996222,
+     "long": 13.070631599985063
+    }
+   },
+   "plain generation": {
+    "n_items": 300,
+    "spearman_rho": 0.23552417212851162,
+    "spearman_p": 3.78084132550739e-05,
+    "median_seconds_by_tertile": {
+     "short": 0.38161040004342794,
+     "medium": 0.4685831000097096,
+     "long": 0.4751227500382811
+    }
+   },
+   "probe's added cost (N probed - plain)": {
+    "n_items": 300,
+    "spearman_rho": 0.05182224589344906,
+    "spearman_p": 0.3710856404789475,
+    "median_seconds_by_tertile": {
+     "short": 0.00041099998634308577,
+     "medium": 0.0005494999932125211,
+     "long": 0.0004767999635078013
+    }
+   }
+  }
+ },
+ "h2_one_off_costs": {
+  "feature_extraction": {
+   "answers": 17790,
+   "start_local": "2026-09-29T15:33:25",
+   "end_local": "2026-09-29T16:22:39",
+   "minutes": 49.233333333333334,
+   "note": "all 32 layers at the four positions, w8, one pass over every RAGTruth answer"
+  },
+  "probe_fitting": {
+   "probe_fits": 2526,
+   "start_local": "2026-09-29T16:24:51",
+   "end_local": "2026-09-29T17:47:37",
+   "minutes": 82.76666666666667,
+   "note": "nested grouped CV over 128 position-layer pairs and the C grid, on the GPU"
+  },
+  "lynx_training": "not ours to measure; not estimated (as pre-registered)"
+ },
+ "h3c_secondary_contrasts": {
+  "n": 8457,
+  "prevalence": 0.05829490363012889,
+  "contrasts": {
+   "R_llama - R_qwen": {
+    "difference": 0.03559094016379993,
+    "ci95": [
+     0.011779678245538432,
+     0.05985914973249724
+    ],
+    "p_two_sided_unadjusted": 0.005198960207958408
+   },
+   "S_early - S_self": {
+    "difference": -0.008994073737498165,
+    "ci95": [
+     -0.03597188128696992,
+     0.018756482680249202
+    ],
+    "p_two_sided_unadjusted": 0.5434913017396521
+   },
+   "S_early - R_llama": {
+    "difference": -0.04504805091471453,
+    "ci95": [
+     -0.0698367968968624,
+     -0.020185578111209895
+    ],
+    "p_two_sided_unadjusted": 0.0011997600479904018
+   },
+   "S_early - R_qwen": {
+    "difference": -0.009457110750914599,
+    "ci95": [
+     -0.03742884606593502,
+     0.020493932432228
+    ],
+    "p_two_sided_unadjusted": 0.5342931413717257
+   },
+   "S_early - B_conf": {
+    "difference": -0.14040667792082628,
+    "ci95": [
+     -0.1670323101668859,
+     -0.11254864296643517
+    ],
+    "p_two_sided_unadjusted": 0.0003999200159968006
+   },
+   "S_early - J_lynx": {
+    "difference": -0.021207248031965276,
+    "ci95": [
+     -0.05584833375750734,
+     0.01445531624897976
+    ],
+    "p_two_sided_unadjusted": 0.23595280943811237
+   }
+  }
+ }
+}

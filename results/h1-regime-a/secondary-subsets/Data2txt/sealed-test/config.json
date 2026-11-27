@@ -1,0 +1,14 @@
+{
+  "command": "probe test",
+  "artifact": "artifacts\\probes\\llama-3.1-8b-w8\\reader-ragtruth\\5e660dc32f47b7e0",
+  "artifact_id": "5e660dc32f47b7e0550f74fc0066e310c80e575f8aa82daa3c2c65be6ba9f3dd",
+  "dataset": "ragtruth",
+  "split": "test",
+  "subset": "Data2txt",
+  "labels": "primary",
+  "allow_retest": false,
+  "note": "H1 regime A pre-registered secondary: RAGTruth test Data2txt subset (h1_regime_a.yaml, secondary_reported_not_tested_for_primary_claim)",
+  "keep_layers": null,
+  "features_precision": null,
+  "segment": "C:\\Users\\tomgw\\dev\\daimonion\\data\\features\\2684ca4468b02994\\ragtruth-w8"
+}

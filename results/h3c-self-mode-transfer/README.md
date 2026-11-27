@@ -41,8 +41,8 @@ SQuAD's training paragraphs.
 | Abstained | 0 of 10 | 0% (0–28%) |
 | Borderline (not labels) | 5 correct, 1 hallucinated, 4 undecided | — |
 
-The rule is **triggered**: the labels are reported as noisy. Every error was a correct answer
-graded wrong, in one of four patterns:
+The rule is **triggered**: the labels are reported as noisy. Eleven of the twelve errors were
+correct answers graded wrong, in one of four patterns (the twelfth was borderline):
 
 - a country name for a nationality gold answer (4), e.g. "United States" for "American";
 - digits for number words (2);

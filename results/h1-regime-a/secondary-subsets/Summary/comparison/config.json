@@ -1,0 +1,8 @@
+{
+  "command": "compare-lynx",
+  "predictions": "runs\\20261126-153106-test-reader-llama-3.1-8b-ragtruth-Summary\\predictions.parquet",
+  "dataset": "ragtruth",
+  "lynx": "C:\\Users\\tomgw\\dev\\daimonion\\data\\baselines\\lynx-8b-w8\\ragtruth-test",
+  "delta": 0.05,
+  "n_boot": 5000
+}
