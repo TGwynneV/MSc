@@ -1,12 +1,12 @@
-done: H3b gpt-3.5-turbo-0613
-done: H3b gpt-4-0613
-done: H3b llama-2-13b-chat
-done: H3b llama-2-70b-chat
-done: H3b llama-2-7b-chat
-done: H3b mistral-7B-instruct
-done: H3a DROP -> RAGTruth
-done: H3a FinanceBench -> RAGTruth
-done: H3a HaluEval -> RAGTruth
-done: H3a covidQA -> RAGTruth
-done: H3a pubmedQA -> RAGTruth
-wrote task_breakdown.json
+2026-11-27 17:08:39,496 INFO __main__: done: H3b gpt-3.5-turbo-0613
+2026-11-27 17:08:44,369 INFO __main__: done: H3b gpt-4-0613
+2026-11-27 17:08:50,883 INFO __main__: done: H3b llama-2-13b-chat
+2026-11-27 17:08:57,457 INFO __main__: done: H3b llama-2-70b-chat
+2026-11-27 17:09:04,050 INFO __main__: done: H3b llama-2-7b-chat
+2026-11-27 17:09:10,648 INFO __main__: done: H3b mistral-7B-instruct
+2026-11-27 17:09:17,500 INFO __main__: done: H3a DROP -> RAGTruth
+2026-11-27 17:09:23,323 INFO __main__: done: H3a FinanceBench -> RAGTruth
+2026-11-27 17:09:29,103 INFO __main__: done: H3a HaluEval -> RAGTruth
+2026-11-27 17:09:34,880 INFO __main__: done: H3a covidQA -> RAGTruth
+2026-11-27 17:09:40,649 INFO __main__: done: H3a pubmedQA -> RAGTruth
+2026-11-27 17:09:40,653 INFO __main__: wrote task_breakdown.json

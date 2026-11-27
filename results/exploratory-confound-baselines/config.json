@@ -1,0 +1,6 @@
+{
+  "script": "results/exploratory-confound-baselines/confound_baselines.py",
+  "spec": "results/exploratory-confound-baselines/SPEC.md",
+  "n_boot": 5000,
+  "seed": 0
+}

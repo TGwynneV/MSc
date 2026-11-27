@@ -1,21 +1,22 @@
-done: H1-A / RAGTruth test QA
-done: H1-C / FinanceBench
-done: H1-C / HaluEval
-done: H3b / gpt-3.5-turbo-0613
-done: H3b / gpt-4-0613
-done: H3b / llama-2-13b-chat
-done: H3b / llama-2-70b-chat
-done: H3b / llama-2-7b-chat
-done: H3b / mistral-7B-instruct
-done: H1-B (in-domain, out-of-fold) / DROP
-done: H1-B (in-domain, out-of-fold) / CovidQA
-done: H1-B (in-domain, out-of-fold) / PubMedQA
-done: H1-B (in-domain, out-of-fold) / FinanceBench
-done: H1-B (in-domain, out-of-fold) / HaluEval
-done: H4/H4-early/H5 (SQuAD test) / all
-done: H4/H4-early/H5 (SQuAD test) / answerable
-done: H4/H4-early/H5 (SQuAD test) / unanswerable
-done: H3c (HaluEval) / all
+2026-11-27 17:07:42,108 INFO __main__: done: H1-A / RAGTruth test QA
+2026-11-27 17:08:02,020 INFO __main__: done: H1-C / FinanceBench
+2026-11-27 17:09:32,944 INFO __main__: done: H1-C / HaluEval
+2026-11-27 17:09:39,886 INFO __main__: done: H3b / gpt-3.5-turbo-0613
+2026-11-27 17:09:46,986 INFO __main__: done: H3b / gpt-4-0613
+2026-11-27 17:09:54,191 INFO __main__: done: H3b / llama-2-13b-chat
+2026-11-27 17:10:01,385 INFO __main__: done: H3b / llama-2-70b-chat
+2026-11-27 17:10:08,619 INFO __main__: done: H3b / llama-2-7b-chat
+2026-11-27 17:10:15,844 INFO __main__: done: H3b / mistral-7B-instruct
+2026-11-27 17:10:27,906 INFO __main__: done: H1-B (in-domain, out-of-fold) / DROP
+2026-11-27 17:10:38,898 INFO __main__: done: H1-B (in-domain, out-of-fold) / CovidQA
+2026-11-27 17:10:51,337 INFO __main__: done: H1-B (in-domain, out-of-fold) / PubMedQA
+2026-11-27 17:11:03,336 INFO __main__: done: H1-B (in-domain, out-of-fold) / FinanceBench
+2026-11-27 17:12:36,734 INFO __main__: done: H1-B (in-domain, out-of-fold) / HaluEval
+2026-11-27 17:14:49,522 INFO __main__: done: H4/H4-early/H5 (SQuAD test) / all
+2026-11-27 17:15:46,242 INFO __main__: done: H4/H4-early/H5 (SQuAD test) / answerable
+2026-11-27 17:16:48,088 INFO __main__: done: H4/H4-early/H5 (SQuAD test) / unanswerable
+2026-11-27 17:19:37,493 INFO __main__: done: H3c (HaluEval) / all
+2026-11-27 17:19:37,510 INFO __main__: 
                         study              target     n  prevalence       kind                             name  auroc    low   high
                          H1-A    RAGTruth test QA   900       0.178   baseline                           length  0.729  0.684  0.769
                          H1-A    RAGTruth test QA   900       0.178   baseline                          overlap  0.810  0.776  0.843

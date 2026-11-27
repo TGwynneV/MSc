@@ -1,0 +1,7 @@
+{
+  "script": "results/exploratory-task-breakdown/task_breakdown.py",
+  "spec": "results/exploratory-task-breakdown/SPEC.md",
+  "n_boot": 5000,
+  "seed": 0,
+  "min_count": 10
+}

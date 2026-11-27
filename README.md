@@ -36,6 +36,12 @@ uv run daimonion diagnostics
 - **Precision Support** - confirms GPU compute precision-reduced number formats correctly (bf16, fp16, int8, w8).
 - **Model Access** - validates Hugging Face token, if Meta's license agreement has been accepted for gated models.
 
+## Results and reproduction
+
+Every reported result, with its run records, is under [`results/`](results/README.md).
+[`REPRODUCING.md`](REPRODUCING.md) explains how to check those numbers and how to reproduce each
+study from the raw data.
+
 ## Development
 
 ```bash

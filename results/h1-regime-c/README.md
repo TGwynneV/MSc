@@ -54,10 +54,14 @@ Both intervals lie wholly below zero: Lynx is better, not merely "not shown to b
 - **HaluBench's hallucinations are synthetic perturbations** of correct answers (FinanceBench
   by GPT-4o; HaluEval by ChatGPT). This was fixed in advance.
 - **HaluBench is Lynx's home ground.** It was built by Lynx's authors (Ravi et al., 2024), with the
-  same answer-perturbation approach they used to create Lynx's training data. This favours Lynx,
-  even though, to our knowledge, these two sources were not in its training data (the researcher
-  should verify this against the Lynx paper). It qualifies the comparison. It cannot explain the
-  probe's near-chance AUROC on FinanceBench.
+  same answer-perturbation approach they used to create Lynx's training data. This favours Lynx.
+  Checked against the Lynx paper (Ravi et al., 2024, arXiv 2407.08488 v2): its account of the
+  training data (Section 3.3) builds it from the training splits of RAGTruth, DROP, CovidQA and
+  PubMedQA, and lists neither FinanceBench nor HaluEval. The paper never states that either was
+  held out, however, and its introduction names FinanceBench among the datasets it sourced
+  examples from. So FinanceBench and HaluEval were very probably, but not certainly, outside Lynx's
+  training data. It qualifies the comparison. It cannot explain the probe's near-chance AUROC on
+  FinanceBench.
 - **HaluEval's hallucinated answers carry a known style and length cue,** which either method
   could exploit. This is reported, not corrected.
 
