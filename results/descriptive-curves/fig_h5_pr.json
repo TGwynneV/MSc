@@ -1,0 +1,39 @@
+{
+  "n": 5685,
+  "n_hallucinated": 163,
+  "prevalence": 0.02867194371152155,
+  "detectors": {
+    "Endogenous probe": {
+      "average_precision": 0.24307370135933568,
+      "trapezoid_auprc": 0.2411433255642579,
+      "precision_at_recall_0.1": 0.5882352941176471,
+      "precision_at_recall_0.25": 0.35964912280701755,
+      "precision_at_recall_0.5": 0.1353135313531353,
+      "precision_at_recall_0.75": 0.06396255850234009
+    },
+    "Llama exogenous probe": {
+      "average_precision": 0.15435105866927853,
+      "trapezoid_auprc": 0.14985798951093404,
+      "precision_at_recall_0.1": 0.34,
+      "precision_at_recall_0.25": 0.204,
+      "precision_at_recall_0.5": 0.12330827067669173,
+      "precision_at_recall_0.75": 0.07849393746011486
+    },
+    "Qwen exogenous probe": {
+      "average_precision": 0.1811683397195918,
+      "trapezoid_auprc": 0.1788456133589824,
+      "precision_at_recall_0.1": 0.41304347826086957,
+      "precision_at_recall_0.25": 0.23976608187134502,
+      "precision_at_recall_0.5": 0.11982881597717546,
+      "precision_at_recall_0.75": 0.07532149418248622
+    },
+    "Lynx": {
+      "average_precision": 0.05532225155905828,
+      "trapezoid_auprc": 0.0536357397390142,
+      "precision_at_recall_0.1": 0.11818181818181818,
+      "precision_at_recall_0.25": 0.061746987951807226,
+      "precision_at_recall_0.5": 0.04810413129598189,
+      "precision_at_recall_0.75": 0.037815126050420166
+    }
+  }
+}

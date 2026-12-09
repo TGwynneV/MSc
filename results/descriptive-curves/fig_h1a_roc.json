@@ -1,0 +1,25 @@
+{
+  "n": 900,
+  "n_hallucinated": 160,
+  "probe_auroc": 0.8785641891891891,
+  "lynx_auroc": 0.8795777027027027,
+  "lynx_tpr": 0.86875,
+  "lynx_fpr": 0.15135135135135136,
+  "probe_tpr_at_lynx_fpr": 0.74375,
+  "probe_ahead_fpr_ranges": [
+    [
+      0.0,
+      0.096
+    ],
+    [
+      0.476,
+      0.971
+    ]
+  ],
+  "lynx_ahead_fpr_ranges": [
+    [
+      0.097,
+      0.467
+    ]
+  ]
+}
